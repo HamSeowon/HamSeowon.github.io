@@ -1,11 +1,11 @@
 /* ===== Design tokens ===== */
 :root {
-  --bg: #1a1614;
-  --surface: #221d1a;
-  --surface-hi: #2b2420;
-  --accent: #f0a8a0;
-  --accent-strong: #f6bcb5;
-  --accent-soft: rgba(240, 168, 160, 0.16);
+  --bg: #f8f7f0;
+  --surface: #faf8f0;
+  --surface-hi: #faf8f0;
+  --accent: #a0e5f0;
+  --accent-strong: #b5d6f6;
+  --accent-soft: rgba(160, 221, 240, 0.16);
   --text: #efe7e4;
   --text-muted: #a89d98;
   --border: rgba(239, 231, 228, 0.08);
