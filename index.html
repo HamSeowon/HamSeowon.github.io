@@ -1,1 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seowon Ham — Portfolio</title>
+  <meta name="description" content="Seowon Ham's personal introduction and portfolio website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
 
+  <header class="navbar">
+    <div class="container">
+      <a href="#top" class="logo">Seowon<span>Ham</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about" class="active">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero / About ===== -->
+    <section class="hero" id="about">
+      <span class="blob blob-accent" style="width:420px;height:420px;top:-120px;right:-140px;"></span>
+      <div class="container">
+        <div class="hero-text reveal">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1 class="hero-name">Seowon <span class="highlight">Ham</span></h1>
+          <p class="hero-role">Data Science Student &middot; Preparing for Co-op</p>
+          <p class="hero-bio">
+            I'm a Data Science student at Western University (UWO), entering my third year in the
+            Honors Specialization in Data Science program. I'm currently preparing for co-op and
+            enjoy turning data into clear, useful insights.
+          </p>
+          <div class="hero-actions">
+            <a href="portfolio.html" class="btn btn-primary">View Portfolio</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+          <div class="about-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">Jupyter Notebook</span>
+            <span class="tag">R</span>
+            <span class="tag">Excel</span>
+          </div>
+        </div>
+        <div class="hero-portrait reveal">
+          <div class="portrait-shape">
+            <span class="portrait-placeholder">SH</span>
+            <!-- <img src="assets/profile.jpg" alt="Seowon Ham" /> -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact">
+      <span class="blob blob-accent" style="width:320px;height:320px;bottom:-100px;left:-120px;"></span>
+      <div class="container">
+        <p class="eyebrow reveal">Get in touch</p>
+        <h2 class="section-title reveal">Contact Me</h2>
+        <p class="section-sub reveal">Feel free to reach out if you have questions, opportunities, or just want to say hi.</p>
+
+        <div class="contact-wrap">
+          <div class="contact-info reveal">
+            <h3>Contact Info</h3>
+            <p>The fastest ways to reach me.</p>
+            <div class="contact-detail">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
+              <span>you@example.com</span>
+            </div>
+            <div class="contact-detail">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>linkedin.com/in/your-name</span>
+            </div>
+            <div class="contact-detail">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.3 3.3 0 0 0-1-2.6c3 0 6-2 6-5.5 0-1.3-.5-2.4-1.3-3.3.1-.4.6-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.2 3.2 5.1 3.5 5.1 3.5c-.7 1.7-.2 2.8-.1 3.2A5.4 5.4 0 0 0 3.7 10c0 3.5 3 5.5 6 5.5-.4.3-.7.9-.9 1.7-.8.4-2.9 1-4.2-1.2"/></svg>
+              <span>github.com/your-name</span>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Leave your message here." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p class="form-status" id="formStatus"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/your-name" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/your-name" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.3 3.3 0 0 0-1-2.6c3 0 6-2 6-5.5 0-1.3-.5-2.4-1.3-3.3.1-.4.6-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.2 3.2 5.1 3.5 5.1 3.5c-.7 1.7-.2 2.8-.1 3.2A5.4 5.4 0 0 0 3.7 10c0 3.5 3 5.5 6 5.5-.4.3-.7.9-.9 1.7-.8.4-2.9 1-4.2-1.2"/></svg>
+        </a>
+        <a href="mailto:you@example.com" aria-label="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
+        </a>
+      </div>
+      <p class="footer-note">&copy; 2026 Seowon Ham. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
