@@ -428,8 +428,8 @@ section.bare {
 /* ===== Portfolio grid ===== */
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
 .project-card {
@@ -454,9 +454,17 @@ section.bare {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   color: var(--text-muted);
   font-size: 0.85rem;
   font-weight: 600;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
 .project-body {
@@ -650,6 +658,161 @@ section.bare {
   font-size: 0.85rem;
 }
 
+/* ===== Project detail components ===== */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.detail-list li:last-child {
+  border-bottom: none;
+}
+
+.detail-list .detail-key {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.detail-list .detail-value {
+  color: var(--text);
+  font-weight: 700;
+  text-align: right;
+}
+
+.code-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.finding-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.finding-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+}
+
+.finding-badge {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.finding-item p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.finding-item strong {
+  color: var(--text);
+}
+
+.limitation-list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.limitation-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.limitation-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Tableau embed frame ===== */
+.tableau-frame {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.tableau-skeleton {
+  position: absolute;
+  inset: 20px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-alt) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 400px;
+  pointer-events: none;
+}
+
+.tableau-frame.is-loaded .tableau-skeleton {
+  display: none;
+}
+
+.tableau-scale-wrap {
+  overflow: hidden;
+}
+
+.tableau-scale-inner {
+  transform-origin: top left;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
   section {
@@ -669,8 +832,21 @@ section.bare {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .contact-wrap {
+  .contact-wrap,
+  .split-grid {
     grid-template-columns: 1fr;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-list .detail-value {
+    text-align: left;
+  }
+
+  .tableau-skeleton {
+    min-height: 260px;
   }
 
   .nav-links {
@@ -707,7 +883,8 @@ section.bare {
 }
 
 @media (max-width: 500px) {
-  .kpi-row {
+  .kpi-row,
+  .portfolio-grid {
     grid-template-columns: 1fr;
   }
 
@@ -718,5 +895,15 @@ section.bare {
 
   .contact-form {
     padding: 24px;
+  }
+
+  .detail-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .code-block {
+    font-size: 0.78rem;
+    padding: 16px;
   }
 }

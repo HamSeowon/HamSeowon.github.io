@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semiconductor Event Study — Seowon Ham</title>
+  <meta name="description" content="An event study examining whether corporate action, earnings, foreign flow, and market volatility events had a statistically significant effect on excess returns for SK Hynix, Samsung Electronics, and Micron." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html#top" class="logo">Seowon<span>Ham</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#about">About</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Title ===== -->
+    <section class="portfolio-hero">
+      <div class="container">
+        <p class="eyebrow reveal">Case Study</p>
+        <h1 class="section-title reveal">Semiconductor Event Study</h1>
+        <p class="section-sub reveal">
+          An event study examining whether major events affecting three memory-semiconductor
+          companies — SK Hynix, Samsung Electronics, and Micron — had a statistically significant
+          impact on their benchmark-adjusted excess returns.
+        </p>
+        <div class="project-tags reveal" style="margin-bottom: 28px;">
+          <span>Python</span>
+          <span>SQLite</span>
+          <span>FinanceDataReader</span>
+          <span>Tableau</span>
+        </div>
+        <div class="hero-actions reveal">
+          <a href="https://github.com/HamSeowon/semiconductor_event_study" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>
+          <a href="portfolio.html" class="btn btn-secondary">&larr; Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KPI summary ===== -->
+    <section class="bare">
+      <div class="container">
+        <div class="kpi-row reveal">
+          <div class="kpi-card">
+            <p class="kpi-label">Tickers</p>
+            <p class="kpi-value">3</p>
+            <p class="kpi-sub">SK Hynix &middot; Samsung &middot; Micron</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Study Period</p>
+            <p class="kpi-value">Jan 2025–Jul 2026</p>
+            <p class="kpi-sub">~1,150 daily rows</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Events Logged</p>
+            <p class="kpi-value">64</p>
+            <p class="kpi-sub">4 categories, cited sources</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Significant Results</p>
+            <p class="kpi-value">3 / 11</p>
+            <p class="kpi-sub">p &lt; 0.05 (27%)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Research Question ===== -->
+    <section id="research-question">
+      <div class="container">
+        <p class="eyebrow reveal">The Question</p>
+        <h2 class="section-title reveal">Research Question</h2>
+        <p class="section-sub reveal">
+          Do corporate action, earnings, foreign flow, and market volatility events for
+          memory-semiconductor companies (SK Hynix, Samsung, Micron) have a statistically
+          significant effect on each stock's benchmark-adjusted excess return?
+        </p>
+        <ul class="detail-list reveal">
+          <li>
+            <span class="detail-key">Project Duration</span>
+            <span class="detail-value">July – August 2026</span>
+          </li>
+          <li>
+            <span class="detail-key">Tickers</span>
+            <span class="detail-value">SK Hynix (000660) &middot; Samsung Electronics (005930) &middot; Micron (MU)</span>
+          </li>
+          <li>
+            <span class="detail-key">Period</span>
+            <span class="detail-value">Jan 2025 – Jul 2026 (~1,150 rows of combined daily price data)</span>
+          </li>
+          <li>
+            <span class="detail-key">Database</span>
+            <span class="detail-value">SQLite &mdash; daily_price, benchmark_price, ticker_benchmark_map, events</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Data Sources ===== -->
+    <section id="data-sources">
+      <div class="container">
+        <p class="eyebrow reveal">Inputs</p>
+        <h2 class="section-title reveal">Data Sources</h2>
+        <p class="section-sub reveal">Two data sources were combined into a normalized SQLite schema for analysis.</p>
+        <div class="split-grid reveal">
+          <div>
+            <h3 style="margin-bottom: 10px; font-size: 1.05rem;">Price Data</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem;">
+              Daily OHLCV pulled via <strong style="color: var(--text);">FinanceDataReader</strong>,
+              matched against KOSPI and NASDAQ Composite as benchmarks.
+            </p>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 10px; font-size: 1.05rem;">Event Log</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 16px;">
+              64 manually researched events across 4 categories, each with a cited news source.
+            </p>
+            <div class="project-tags">
+              <span>Corporate Action</span>
+              <span>Earnings</span>
+              <span>Foreign/Institutional Flow</span>
+              <span>Market Volatility</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Methodology ===== -->
+    <section id="methodology">
+      <div class="container">
+        <p class="eyebrow reveal">How It Works</p>
+        <h2 class="section-title reveal">Methodology</h2>
+        <p class="section-sub reveal">Excess return isolates the event's effect from broad market movement, then a t-test checks whether that effect is statistically distinguishable from zero.</p>
+        <div class="split-grid reveal">
+          <div>
+            <h3 style="margin-bottom: 10px; font-size: 1.05rem;">Excess Return</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 16px;">
+              Stock return minus the return of the appropriate benchmark (KOSPI for Korean
+              tickers, NASDAQ Composite for Micron), matched via a ticker-benchmark mapping table.
+            </p>
+            <div class="code-block">cumulative_excess_return = Stock return − Benchmark return</div>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 10px; font-size: 1.05rem;">Statistical Test</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 16px;">
+              One-sample t-test for each ticker &times; event-type combination.
+            </p>
+            <div class="code-block">H0: mean excess return = 0 (no effect)
+H1: mean excess return ≠ 0
+p &lt; 0.05 → statistically significant</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Key Findings ===== -->
+    <section id="findings">
+      <div class="container">
+        <p class="eyebrow reveal">Results</p>
+        <h2 class="section-title reveal">Key Findings</h2>
+        <p class="section-sub reveal">Three takeaways from the 11 ticker &times; event-type t-tests.</p>
+        <div class="finding-list reveal">
+          <div class="finding-item">
+            <span class="finding-badge">1</span>
+            <p>
+              <strong>Corporate actions and earnings produced statistically significant excess returns for Samsung Electronics</strong>
+              (corporate action: +5.85%, p=0.0003; earnings: +3.79%, p=0.016), but not for SK Hynix despite a higher raw
+              average (+8.37%, p=0.096) — explained by SK Hynix's much larger standard deviation, illustrating why raw
+              averages alone can be misleading.
+            </p>
+          </div>
+          <div class="finding-item">
+            <span class="finding-badge">2</span>
+            <p>
+              <strong>Micron showed the opposite pattern:</strong> corporate actions and earnings were statistically
+              indistinguishable from zero, while market volatility events were significant (+9.56%, p=0.031).
+            </p>
+          </div>
+          <div class="finding-item">
+            <span class="finding-badge">3</span>
+            <p>
+              <strong>The type of event that moves a stock may differ by market</strong> — Korean-listed stocks appeared
+              more sensitive to corporate actions, while the US-listed peer appeared more reactive to broad volatility events.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Limitations ===== -->
+    <section id="limitations">
+      <div class="container">
+        <p class="eyebrow reveal">Caveats</p>
+        <h2 class="section-title reveal">Limitations</h2>
+        <ul class="limitation-list reveal">
+          <li><strong style="color: var(--text);">Multiple comparisons:</strong> 11 t-tests run without correction; results should be read as exploratory rather than confirmatory.</li>
+          <li><strong style="color: var(--text);">Small samples</strong> for some categories (e.g., n=1) meant some groups couldn't be tested for significance.</li>
+          <li><strong style="color: var(--text);">Correlation, not causation:</strong> same-day confounding news cannot be fully ruled out.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Tech Stack ===== -->
+    <section id="tech-stack">
+      <div class="container">
+        <p class="eyebrow reveal">Built With</p>
+        <h2 class="section-title reveal">Tech Stack</h2>
+        <div class="project-tags reveal">
+          <span>Python</span>
+          <span>pandas</span>
+          <span>scipy</span>
+          <span>matplotlib</span>
+          <span>SQLite</span>
+          <span>SQL</span>
+          <span>FinanceDataReader</span>
+          <span>Jupyter</span>
+          <span>Tableau</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How to Reproduce ===== -->
+    <section id="reproduce">
+      <div class="container">
+        <p class="eyebrow reveal">Try It Yourself</p>
+        <h2 class="section-title reveal">How to Reproduce</h2>
+        <p class="section-sub reveal">Clone the repo, rebuild the SQLite database, and rerun the analysis notebook.</p>
+        <div class="code-block reveal">git clone https://github.com/HamSeowon/semiconductor_event_study.git
+cd semiconductor_event_study
+pip install -r requirements.txt
+python3 src/collect_data.py
+python3 src/build_db.py
+# then run notebooks/04_analysis_again.ipynb</div>
+      </div>
+    </section>
+
+    <!-- ===== Interactive Dashboard ===== -->
+    <section id="dashboard">
+      <div class="container">
+        <p class="eyebrow reveal">Explore the Data</p>
+        <h2 class="section-title reveal">Interactive Dashboard</h2>
+        <p class="section-sub reveal">The full Tableau dashboard — filter by ticker, inspect excess returns by event category, and see significance markers on each test.</p>
+
+        <div class="tableau-frame reveal" id="tableauFrame">
+          <div class="tableau-skeleton" id="tableauSkeleton">Loading dashboard&hellip;</div>
+          <div class="tableau-scale-wrap" id="tableauScaleWrap">
+            <div class="tableau-scale-inner" id="tableauScaleInner">
+              <div class='tableauPlaceholder' id='viz1787001418213' style='position: relative'>
+                <noscript>
+                  <a href='#'>
+                    <img alt='Dashboard 3 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DW&#47;DWXPD5Q77&#47;1_rss.png' style='border: none' />
+                  </a>
+                </noscript>
+                <object class='tableauViz' style='display:none;'>
+                  <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                  <param name='embed_code_version' value='3' />
+                  <param name='path' value='shared&#47;DWXPD5Q77' />
+                  <param name='toolbar' value='yes' />
+                  <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DW&#47;DWXPD5Q77&#47;1.png' />
+                  <param name='animate_transition' value='yes' />
+                  <param name='display_static_image' value='yes' />
+                  <param name='display_spinner' value='yes' />
+                  <param name='display_overlay' value='yes' />
+                  <param name='display_count' value='yes' />
+                  <param name='language' value='en-US' />
+                </object>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script type='text/javascript'>
+      (function () {
+        var frameElement = document.getElementById('tableauFrame');
+        var wrapElement = document.getElementById('tableauScaleWrap');
+        var innerElement = document.getElementById('tableauScaleInner');
+        var divElement = document.getElementById('viz1787001418213');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+
+        // Native fixed size of the published dashboard. This workbook has
+        // no separate Tableau "phone" layout, so the canvas renders at
+        // this fixed pixel size no matter how narrow its container is —
+        // shrinking the iframe box alone just crops the right/bottom
+        // edges instead of scaling the content. Rendering at native size
+        // and scaling the whole thing down with a CSS transform keeps
+        // everything visible with no cropping and no scrollbar, at any
+        // screen width, including mobile.
+        var NATIVE_WIDTH = 1200;
+        var NATIVE_HEIGHT = 1027;
+
+        function applyLayout() {
+          var w = wrapElement.offsetWidth;
+
+          vizElement.style.width = NATIVE_WIDTH + 'px';
+          vizElement.style.height = NATIVE_HEIGHT + 'px';
+          innerElement.style.width = NATIVE_WIDTH + 'px';
+
+          var scale = Math.min(1, w / NATIVE_WIDTH);
+          innerElement.style.transform = 'scale(' + scale + ')';
+          wrapElement.style.height = Math.round(NATIVE_HEIGHT * scale) + 'px';
+        }
+
+        applyLayout();
+
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(applyLayout, 150);
+        });
+
+        var hideSkeleton = function () { frameElement.classList.add('is-loaded'); };
+        var fallbackTimer = setTimeout(hideSkeleton, 4000);
+
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        scriptElement.onload = function () {
+          clearTimeout(fallbackTimer);
+          // Tableau's API replaces the <object> with its own iframe; the
+          // fixed native size we set above still governs its layout, so
+          // re-apply the scale once more in case the API reset any inline
+          // styles during initialization.
+          applyLayout();
+          hideSkeleton();
+        };
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+      })();
+    </script>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/your-name" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/your-name" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.3 3.3 0 0 0-1-2.6c3 0 6-2 6-5.5 0-1.3-.5-2.4-1.3-3.3.1-.4.6-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.2 3.2 5.1 3.5 5.1 3.5c-.7 1.7-.2 2.8-.1 3.2A5.4 5.4 0 0 0 3.7 10c0 3.5 3 5.5 6 5.5-.4.3-.7.9-.9 1.7-.8.4-2.9 1-4.2-1.2"/></svg>
+        </a>
+        <a href="mailto:you@example.com" aria-label="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
+        </a>
+      </div>
+      <p class="footer-note">&copy; 2026 Seowon Ham. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
