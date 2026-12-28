@@ -129,7 +129,7 @@ section.sky-hero {
   width: calc(var(--w) * 1vw);
   height: auto;
   /* --fy, --fr: 스크롤로 떨어지고 도는 값, --k: 떠다니는 세기 (js/ball.js가 바꿈) */
-  translate: 0 var(--fy, 0px);
+  translate: var(--fx, 0px) var(--fy, 0px);
   rotate: calc(var(--r) + var(--fr, 0deg));
   opacity: 0.65;               /* 타이틀보다 눈에 덜 띄게 */
   animation: drift var(--dur) var(--ease-float) var(--delay) infinite alternate;
@@ -179,6 +179,21 @@ section.sky-hero {
   filter: blur(4px);
   opacity: 0;
 }
+/* 첫 문장 화면 바닥에 놓인 오브젝트의 그림자 (js/ball.js가 만듦) */
+.rest-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pal-5);
+  filter: blur(6px);
+  opacity: 0;
+}
+/* 폰: 첫 문장 아래에 놓인 오브젝트 */
+.fallen { position: absolute; inset: 0 -24px; pointer-events: none; }
+.fallen img { position: absolute; bottom: 0; height: auto; }
+
 /* 연초록이 공이 닿은 자리(--tx, --ty)에서 물감처럼 번짐. --tr: 번진 반지름 */
 #tint {
   position: absolute;
@@ -253,21 +268,42 @@ section#about.is-staged {
   overflow: hidden;
 }
 .is-staged #daisyField { display: block; position: absolute; left: 0; top: 0; }
-.is-staged .about-line { position: absolute; margin: 0; width: max-content; }
-.is-staged .about-line:nth-of-type(1) { left: 14vw; top: 40%; max-width: min(22em, 46vw); }
-.is-staged .about-line:nth-of-type(2) { right: 9vw; top: 50%; max-width: min(17em, 34vw); }
-.is-staged .about-line:nth-of-type(3) { left: 0; right: 0; top: 46%; margin-inline: auto; max-width: min(25em, 58vw); text-align: center; }
-#about.is-staged .about-label { position: absolute; left: 14vw; top: calc(40% - 44px); margin: 0; }
-.is-staged .hero-actions { position: absolute; left: 0; right: 0; top: calc(46% + 9.5rem); justify-content: center; }
+/* 문장과 그 아래 카드를 한 묶음으로 세로 가운데에 둠 */
+.is-staged .about-step { position: absolute; top: 0; bottom: 0; height: fit-content; margin-block: auto; }
+.is-staged .about-step .about-line { margin: 0; }
+.is-staged .about-step:nth-of-type(1) { left: 14vw; width: min(560px, 46vw); }
+.is-staged .about-step:nth-of-type(2) { right: 9vw; width: min(500px, 47vw); }
+.is-staged .about-step:nth-of-type(3) { left: 0; right: 0; margin-inline: auto; width: min(660px, 72vw); text-align: center; translate: 0 16px; }
+.is-staged .about-step:nth-of-type(3) .about-line { margin-inline: auto; max-width: 25em; }
+.is-staged .hero-actions { justify-content: center; }
+
+/* 요약 카드 (둘째 문장 아래) */
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: clamp(20px, 3.4vh, 32px); }
+.facts .kpi-card {
+  padding: clamp(14px, 2.2vh, 20px) 14px;
+  border-color: var(--pal-1);          /* 카세트 케이스와 같은 테두리 */
+  border-radius: var(--radius-md);
+}
+.facts .kpi-label,
+.toolbox .kpi-label { margin-bottom: 4px; font-size: 0.75rem; }
+.facts .kpi-value { margin-bottom: 4px; font-size: 1.15rem; line-height: 1.35; }
+.facts .kpi-sub { line-height: 1.45; text-wrap: balance; }
+
+/* 도구 목록 (셋째 문장 아래) */
+.toolbox { margin-top: clamp(24px, 4.4vh, 44px); }
+.toolbox h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.2; }
+.toolbox-sub { margin-top: 6px; font-size: 0.95rem; color: var(--pal-4); text-wrap: balance; }
+.toolbox .about-tags { justify-content: center; gap: 8px; margin-top: 18px; }
+.about-step .hero-actions { margin-top: clamp(22px, 3.6vh, 36px); }
 
 /* 폰: 문장마다 화면 하나 가까이 차지하고, 셋째 문장 둘레에 들판 */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   section#about { position: relative; padding-block: 0; background: none; }
-  #about .about-label { position: absolute; top: 18svh; }
-  #about .about-line { display: flex; flex-direction: column; justify-content: center; min-height: 72svh; margin: 0; position: relative; }
-  #about .about-line:nth-of-type(2) { padding-left: 18%; }
-  #about .about-line:nth-of-type(3) { min-height: 62svh; padding: 0 6%; text-align: center; }
-  #about .hero-actions { position: relative; padding: 0 12% 34svh; }
+  #about .about-step { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 72svh; }
+  #about .about-line { margin: 0; }
+  #about .about-step:nth-of-type(2) { padding-block: 12svh; }
+  #about .about-step:nth-of-type(3) { padding: 8svh 0 34svh; text-align: center; }
+  #about .hero-actions { padding: 0 12%; }
   #about .btn { justify-content: center; }
   #daisyField { display: block; position: absolute; left: 0; bottom: 0; }
 }
@@ -468,4 +504,93 @@ section#portfolio.is-staged {
 @media (prefers-reduced-motion: reduce) {
   .tape-ring { transition: none; }
   .tape.is-far { transition: none; }
+}
+
+/* ---------- 연락 ---------- */
+section#contact {
+  max-width: 1080px;
+  padding: 96px 24px;
+  border: none;
+  box-shadow: none;
+  background: none;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 440px);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+/* 공 장면 안에 들어갔을 때 */
+section#contact.is-staged {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0 11vw 4svh 14vw;
+  border-radius: 0;
+  pointer-events: none;        /* 화면 전체를 덮으므로 아래 카세트 클릭을 막지 않게 */
+}
+.is-staged .contact-say,
+.is-staged .letter { pointer-events: auto; }
+#contactField,
+.contact-ball { display: none; }
+/* 공 자리를 이 묶음 기준으로 재므로 relative가 필요 (js/ball.js) */
+.contact-say { position: relative; }
+#contact .about-line { margin-bottom: 0; max-width: 20em; }
+.contact-links { margin-top: 28px; }
+.contact-links div { display: flex; align-items: baseline; gap: 16px; border-top: 1px solid rgba(var(--pal-4-rgb), 0.3); }
+.contact-links div:last-child { border-bottom: 1px solid rgba(var(--pal-4-rgb), 0.3); }
+.contact-links dt { flex: none; width: 5.6em; font: 400 0.75rem / 1.5 var(--font-mono); text-transform: uppercase; color: var(--pal-4); }
+.contact-links dd { min-width: 0; }
+.contact-links a { display: block; padding: 11px 0; font-size: 0.92rem; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.contact-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 편지지: 카세트와 같은 종이, 테두리, 왼쪽 띠 */
+.letter {
+  position: relative;
+  display: flex;
+  padding: 6px;
+  border: 1px solid var(--pal-1);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(var(--pal-5-rgb), 0.25), 0 8px 16px rgba(var(--pal-5-rgb), 0.16), 0 20px 30px rgba(var(--pal-5-rgb), 0.16);
+}
+.letter-spine {
+  flex: none;
+  width: 28px;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 700 0.75rem / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  background: var(--pal-2);
+}
+.letter-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: clamp(12px, 2.2vh, 20px); padding: clamp(18px, 3.2vh, 28px) clamp(18px, 2vw, 28px) clamp(12px, 2vh, 18px); }
+.letter .form-group { gap: 2px; }
+.letter label { font: 400 0.75rem / 1.5 var(--font-mono); text-transform: uppercase; color: var(--pal-4); }
+.letter input,
+.letter textarea { width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--pal-4); border-radius: 0; background: none; font-size: 1rem; }
+.letter textarea { min-height: clamp(84px, 14vh, 130px); max-height: 32vh; }
+.letter input:focus,
+.letter textarea:focus { border-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+.letter .btn { justify-content: center; }
+
+/* 맨 아래: 들판이 옅어진 배경 위에 그대로 이어짐 */
+main:has(#top) + .site-footer { border-top: 0; padding: 24px 0 40px; }
+main:has(#top) + .site-footer .footer-links a { background: none; border-color: transparent; color: var(--pal-4); }
+main:has(#top) + .site-footer .footer-links a:hover { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 1023px) {
+  section#contact { gap: 36px; }
+  section#contact.is-staged { grid-template-columns: 1fr minmax(0, 340px); padding-inline: 10vw 6vw; }
+}
+@media (max-width: 767px) {
+  section#contact { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; padding: 64px 24px 48px; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  section#contact { padding-bottom: 40svh; }
+  #contactField { display: block; position: absolute; left: 0; bottom: 0; z-index: -1; image-rendering: pixelated; pointer-events: none; }
+  section#contact { isolation: isolate; }
+  .contact-ball { display: block; position: relative; width: 40px; height: 40px; margin-bottom: 14px; }
+  .contact-ball img { position: absolute; inset: 0; width: 100%; height: 100%; }
 }
