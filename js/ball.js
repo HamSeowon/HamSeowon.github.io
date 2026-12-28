@@ -1,5 +1,6 @@
 // ===== 테니스공 장면 (docs/BALL_GUIDE_PLAN.md) =====
 // 공이 튀어 오름 → 라켓이 내리침(스매시) → 바닥에 꽂혀 크게 튀어 오르는 동안 하늘이 걷힘 → 소개 문장을 한 화면에 하나씩 안내. 둘째로 넘어갈 때 데이지 들판(js/field.js)이 자라남.
+// → 들판이 내려앉고 카세트(js/carousel.js)가 떠오르면 공이 릴에 들어가 릴이 돌기 시작.
 // 데스크톱·태블릿: 화면을 고정하고 스크롤로 진행. 단, 치는 구간(AUTO)은 스크롤 속도와 상관없이 실제 속도로 재생
 // 폰: 고정 없이 한 번 자동 재생 / 움직임 줄이기: 실행 안 함
 
@@ -18,21 +19,26 @@
   const shadow = $('#ballShadow');
   const tint = $('#tint');
   const about = $('#about');
+  const portfolio = $('#portfolio');
+  const deck = window.tapeDeck;
+  const reelBall = $('.reel-ball');
   const canvas = $('#daisyField');
   const field = window.createDaisyField ? window.createDaisyField(canvas) : null;
   const lines = gsap.utils.toArray('.about-line');
   const ghosts = gsap.utils.toArray('.ball-ghost');
-  if (!hero || !rig || !racket) return;
+  if (!hero || !rig || !racket || !deck) return;
 
   // 장면 시각표
   const T = {
     press: 4, swing: 11.2, hit: 14, leave: 15, land: 18.6,
-    s: [31, 50, 69],                       // 데스크톱: 소개 문장 1, 2, 3에 닿는 시각
-    end: 81,
+    s: [31, 50, 69, 93],                   // 데스크톱: 소개 문장 1, 2, 3에 닿는 시각, 카세트 릴에 들어가는 시각
+    end: 101,
     land2: 30, land3: 38, rest: 43 };      // 폰: 두 번째·세 번째 튕김, 멈춤
-  const HOP = [0, 9, 9];                   // 그 문장까지 뛰어가는 데 걸리는 시간
+  const HOP = [0, 9, 9, 10];                 // 그 문장까지 뛰어가는 데 걸리는 시간
   // 들판: 첫 문장 뒤 아래에서 자라남 → 둘째 문장 자리가 열림 → 열린 자리가 공을 따라 가운데로 옮겨 감
   const FIELD = { grow: [39, 49], open: [44.5, 51.5], move: [60, 69.5] };
+  const OUT = [80, 90];                    // 셋째 문장과 들판이 물러나고 배경이 흰색으로
+  const TAPE = [84, 91.5];                 // 카세트가 떠오름
   const TINT = [28, 39];                   // 배경이 연초록으로 물드는 시각
   const AUTO = { from: 2, to: 21, speed: 13, scroll: 4 };  // 이 구간은 초당 13단위로 저절로 재생. 스크롤은 4단위만 차지
   const VH_PER_UNIT = 6;                   // 스크롤 1단위 = 화면 높이의 6%
@@ -79,6 +85,8 @@
       const spots = lines.map((el, i) => (i < 2
         ? { x: el.offsetLeft - endSize * 0.95, y: el.offsetTop + parseFloat(getComputedStyle(el).lineHeight) / 2 }
         : { x: W / 2, y: el.offsetTop - endSize * 0.85 }));
+      const reel = deck.reel(hero);
+      spots.push(reel);
       // 들판에서 문장이 놓일 빈자리
       const [, l2, l3] = lines;
       g.gap2 = { x: l2.offsetLeft + l2.offsetWidth * 0.45, y: l2.offsetTop + l2.offsetHeight * 0.5, rx: l2.offsetWidth * 0.5 + W * 0.13, ry: l2.offsetHeight * 0.5 + H * 0.2 };
@@ -86,7 +94,7 @@
       tint.style.setProperty('--tx', `${spots[0].x}px`);
       tint.style.setProperty('--ty', `${spots[0].y}px`);
       if (field) field.resize(W, H);
-      Object.assign(g, { endSize, spots, floor: H * 0.72, x1: W * 0.64, hop: [0, H * 0.24, H * 0.3] });
+      Object.assign(g, { endSize, reelSize: reel.size, spots, floor: H * 0.72, x1: W * 0.64, hop: [0, H * 0.24, H * 0.3, H * 0.2] });
     }
   }
 
@@ -112,14 +120,15 @@
       return { x: lerp(hit.x, x1, k), y: lerp(hit.y + g.size * 0.16, floor, k) };
     }
     if (g.spots) {
-      const [s1, s2, s3] = g.spots;
+      const [s1, s2, s3, reel] = g.spots;
       if (t < T.s[0]) {                    // 바닥에서 크게 튀어 첫 문장 옆으로
         const k = part(t, T.land, T.s[0]);
         return hopAt({ x: x1, y: floor }, s1, k, Math.max(H * 0.22, (floor - s1.y) * 0.55));
       }
-      for (const [i, a, b] of [[1, s1, s2], [2, s2, s3]]) {
+      for (const [i, a, b] of [[1, s1, s2], [2, s2, s3], [3, s3, reel]]) {
         if (t >= T.s[i] - HOP[i] && t < T.s[i]) return hopAt(a, b, part(t, T.s[i] - HOP[i], T.s[i]), hop[i]);
       }
+      if (t >= T.s[3]) return { x: reel.x, y: reel.y };   // 릴 안
       const i = t >= T.s[2] ? 2 : t >= T.s[1] ? 1 : 0;
       const k = part(t, T.s[i], T.s[i] + 2.6);   // 닿은 뒤 작게 한 번 더 튐
       return hopAt(g.spots[i], g.spots[i], k, g.endSize * 0.45);
@@ -129,10 +138,18 @@
     return arc(T.land3, T.rest, x3, x4, hop * 0.12);
   }
 
+  // 릴에 들어간 뒤: turned = 릴과 함께 돈 각도, lift = 카세트를 넘길 때 튀어 오른 정도 0~1
+  const ride = { turned: 0, lift: 0, side: 1 };
+
   function draw(t) {
     const p = ballAt(t);
     const { start, floor, H } = g;
-    const size = lerp(g.size, g.endSize, part(t, T.land, T.land2));
+    let size = lerp(g.size, g.endSize, part(t, T.land, T.land2));
+    if (g.spots) {
+      size = lerp(size, g.reelSize, ease('power1.in')(part(t, T.s[3] - HOP[3] * 0.6, T.s[3])));
+      p.y -= ride.lift * g.reelSize * 2.6;
+      size *= 1 + ride.lift * 0.25;
+    }
     const touch = g.spots ? T.s : [T.land2, T.land3];
     gsap.set(rig, { x: p.x - start.x, y: p.y - start.y, scale: size / g.size });
 
@@ -140,7 +157,7 @@
     const flat = 0.13 * pulse(t, T.press - 0.8, 1.2, 1.4) + 0.3 * pulse(t, T.hit + 0.3, 0.4, 0.9)
       + 0.24 * pulse(t, T.land, 0.2, 1.5)
       + touch.reduce((sum, at, i) => sum + (g.spots || !i ? 0.15 : 0.06) * pulse(t, at, 0.4, 1.6), 0)
-      + (g.spots ? 0.1 * (pulse(t, T.s[1] - HOP[1], 1, 0.8) + pulse(t, T.s[2] - HOP[2], 1, 0.8)) : 0);   // 뛰기 전 움츠림
+      + (g.spots ? 0.1 * (pulse(t, T.s[1] - HOP[1], 1, 0.8) + pulse(t, T.s[2] - HOP[2], 1, 0.8) + pulse(t, T.s[3] - HOP[3], 1, 0.8)) : 0);   // 뛰기 전 움츠림
     const smash = t > T.leave && t < T.land ? Math.sin(Math.PI * part(t, T.leave, T.land)) : 0;
     const dir = (Math.atan2(floor - g.hit.y, g.x1 - g.hit.x) * 180) / Math.PI - 90;
     gsap.set(squash, {
@@ -150,7 +167,7 @@
       y: flat * g.size * 0.5 * (t > T.press + 2 && t < T.leave ? -1 : 1),   // 라켓에서는 위쪽 면에 붙음
     });
     gsap.set(spin, {
-      rotation: (t < T.hit ? 160 * part(t, T.press, T.hit) : lerp(160, -720, ease('sine.out')(part(t, T.leave, g.spots ? T.s[2] : T.rest)))) - dir * smash,
+      rotation: ride.turned + (t < T.hit ? 160 * part(t, T.press, T.hit) : lerp(160, -720, ease('sine.out')(part(t, T.leave, g.spots ? T.s[2] : T.rest)))) - dir * smash,
     });
 
     // 스매시 잔상
@@ -172,7 +189,7 @@
     gsap.set(shadow, {
       x: p.x, y: ground + size * 0.52, xPercent: -50, yPercent: -50,
       width: size * lerp(1.9, 1.05, near),
-      opacity: t > T.leave ? 0.45 * near * near : 0,
+      opacity: t > T.leave && !(g.spots && t > T.s[3] - HOP[3] * 0.6) ? 0.45 * near * near : 0,
     });
   }
 
@@ -209,26 +226,32 @@
   const token = (name) => getComputedStyle(root).getPropertyValue(name).trim();
   const PAPER = token('--paper');
   const MINT = token('--bg-mint');
-  // 페이지 배경색은 여기서만 정함. tinted: 연초록으로 물든 정도 0~1, 포트폴리오에 가까워지면 다시 흰색으로
+  // 페이지 배경색은 여기서만 정함. tinted: 연초록으로 물든 정도 0~1
   const mixBg = gsap.utils.interpolate(PAPER, MINT);
-  const portfolio = $('#portfolio');
   let lastBg = '';
   const paintBg = (tinted) => {
-    const vh = window.innerHeight;
-    const leaving = 1 - part(portfolio.getBoundingClientRect().top, vh * 0.45, vh * 0.95);
-    const bg = mixBg(tinted * (1 - leaving));
+    const bg = mixBg(tinted);
     if (bg !== lastBg) root.style.setProperty('--bg', lastBg = bg);
   };
   const resetBg = () => { root.style.removeProperty('--bg'); lastBg = ''; };
 
+  // 폰: 카세트 쪽 공을 가운데 카세트의 릴 자리에 맞춤
+  const placeReelBall = () => {
+    const r = deck.reel(reelBall.offsetParent);
+    Object.assign(reelBall.style, { width: `${r.size}px`, height: `${r.size}px`, left: `${r.x - r.size / 2}px`, top: `${r.y - r.size / 2}px` });
+  };
+
   const mm = gsap.matchMedia();
 
   mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-    // 소개 섹션을 고정된 화면 안으로 옮김 (끝나면 제자리로)
-    const home = document.createComment('about');
-    about.before(home);
-    hero.append(about);
-    about.classList.add('is-staged');
+    // 소개와 카세트 섹션을 고정된 화면 안으로 옮김 (끝나면 제자리로)
+    const homes = [about, portfolio].map((el) => {
+      const home = document.createComment(el.id);
+      el.before(home);
+      hero.append(el);
+      el.classList.add('is-staged');
+      return () => { el.classList.remove('is-staged'); home.replaceWith(el); };
+    });
     measure(false);
     const clock = { t: 0 };
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
@@ -263,6 +286,11 @@
       if (i < 2) tl.to(group, { autoAlpha: 0, y: -16, duration: 3.5, ease: 'power1.in' }, i ? FIELD.move[0] - 2 : FIELD.grow[0] - 1.5);
     });
     tl.fromTo('#about .hero-actions', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 3, ease: 'power2.out' }, T.s[2] + 4);
+    // 셋째 문장이 물러나고, 연초록이 흰색으로 옅어지고, 카세트가 떠오름
+    // (이때부터 배경은 페이지 배경색 하나로 바뀌므로 번진 물감 층은 끔)
+    tl.set(tint, { visibility: 'hidden' }, OUT[0])
+      .to([lines[2], '#about .hero-actions'], { autoAlpha: 0, y: -16, duration: 3.5, ease: 'power1.in' }, OUT[0])
+      .fromTo(portfolio, { autoAlpha: 0, y: () => g.H * 0.12 }, { autoAlpha: 1, y: 0, duration: TAPE[1] - TAPE[0], ease: 'power2.out' }, TAPE[0]);
     tl.set({}, {}, T.end);
 
     // 들판은 스크롤이 멈춰 있어도 바람에 계속 흔들림 (초당 30번 그림)
@@ -270,7 +298,7 @@
     let lastPaint = 0;
     const paint = (time) => {
       if (!field) return;
-      const grow = part(now, ...FIELD.grow);
+      const grow = part(now, ...FIELD.grow) * (1 - ease('sine.inOut')(part(now, ...OUT)));
       const inView = window.scrollY < st.end + window.innerHeight;
       if (grow <= 0 || !inView) {
         if (shown) { field.clear(); shown = false; }
@@ -287,7 +315,7 @@
       field.render({ time, grow, clearings: [gap], ball: { x: p.x, y: p.y, r: g.endSize * 1.5 } });
     };
 
-    const pageBg = () => paintBg(now >= TINT[1] ? 1 : 0);
+    const pageBg = () => paintBg(now >= TINT[1] ? 1 - part(now, ...OUT) : 0);
 
     let goal = 0;                          // 스크롤이 가리키는 시각
     let now = 0;                           // 화면에 보이는 시각
@@ -331,16 +359,30 @@
       }
       tl.time(now);
     };
+    // 공이 릴에 들어가 있는 동안: 릴과 함께 돌고, 카세트를 넘기면 튀어 올라 다음 릴로
+    const offTurn = deck.onTurn((by) => {
+      ride.side = Math.sign(by);
+      gsap.killTweensOf(ride, 'lift');
+      gsap.timeline().to(ride, { lift: 1, duration: 0.34, ease: 'power2.out' }).to(ride, { lift: 0, duration: 0.4, ease: 'power2.in' });
+    });
+    let playing = false;
+    const roll = (time, ms) => {
+      const inside = now >= T.s[3];
+      if (inside !== playing) { playing = inside; deck.play(inside); }
+      if (!inside || window.scrollY > st.end + window.innerHeight) return;
+      ride.turned -= (Math.min(ms, 50) / 1000) * (360 / 3.2);
+      draw(now);
+    };
     gsap.ticker.add(step);
+    gsap.ticker.add(roll);
     gsap.ticker.add(paint);
     gsap.ticker.add(pageBg);
     draw(0);
     window.ballScene = { get now() { return now; }, set now(v) { now = goal = v; tl.time(v); }, st };   // 점검용
 
-    // 내비의 About: 첫 문장이 나온 지점으로 이동 (고정된 화면이라 요소 위치로는 찾을 수 없음)
-    window.sceneAnchors = {
-      '#about': () => st.start + ((st.end - st.start) * (AUTO.from + AUTO.scroll + T.s[0] + 4 - AUTO.to)) / SCROLL_UNITS,
-    };
+    // 내비의 About과 Portfolio: 첫 문장, 카세트가 나온 지점으로 이동 (고정된 화면이라 요소 위치로는 찾을 수 없음)
+    const scrollFor = (t) => () => st.start + ((st.end - st.start) * (AUTO.from + AUTO.scroll + t - AUTO.to)) / SCROLL_UNITS;
+    window.sceneAnchors = { '#about': scrollFor(T.s[0] + 4), '#portfolio': scrollFor(T.s[3] + 4) };
 
     return () => {
       gsap.ticker.remove(step);
@@ -348,8 +390,11 @@
       resetBg();
       gsap.ticker.remove(paint);
       delete window.sceneAnchors;
-      about.classList.remove('is-staged');
-      home.replaceWith(about);
+      homes.forEach((back) => back());
+      offTurn();
+      gsap.ticker.remove(roll);
+      deck.play(false);
+      Object.assign(ride, { turned: 0, lift: 0 });
       clear();
     };
   });
@@ -369,8 +414,9 @@
 
     // 배경: 소개로 들어오면서 연초록으로 물듦
     const pageBg = () => {
+      // 소개에 들어올 때 물들고, 카세트에 가까워지면 다시 흰색
       const vh = window.innerHeight;
-      paintBg(1 - part(about.getBoundingClientRect().top, vh * 0.2, vh * 0.8));
+      paintBg((1 - part(about.getBoundingClientRect().top, vh * 0.2, vh * 0.8)) * part(portfolio.getBoundingClientRect().top, vh * 0.45, vh * 0.95));
     };
     gsap.ticker.add(pageBg);
 
@@ -408,6 +454,25 @@
       ScrollTrigger.addEventListener('refresh', fit);
       extra.push(() => { gsap.ticker.remove(paint); ScrollTrigger.removeEventListener('refresh', fit); });
     }
+    // 카세트가 보이면 공이 위에서 떨어져 릴에 들어가고, 릴이 돌기 시작
+    placeReelBall();
+    const drop = gsap.timeline({ scrollTrigger: { trigger: '.tape-view', start: 'top 45%' } })
+      .fromTo(reelBall, { y: -220, autoAlpha: 0, scale: 1.5 }, { y: 0, scale: 1, duration: 0.7, ease: 'power2.in' })
+      .to(reelBall, { autoAlpha: 1, duration: 0.2 }, 0)
+      .add(() => deck.play(true))
+      .to(reelBall.firstElementChild, { rotation: '-=360', duration: 3.2, ease: 'none', repeat: -1 });
+    const offTurn = deck.onTurn(() => {
+      gsap.timeline().to(reelBall, { y: -100, duration: 0.34, ease: 'power2.out', overwrite: 'auto' }).to(reelBall, { y: 0, duration: 0.4, ease: 'power2.in' });
+    });
+    ScrollTrigger.addEventListener('refresh', placeReelBall);
+    extra.push(() => {
+      drop.scrollTrigger.kill();
+      drop.kill();
+      offTurn();
+      deck.play(false);
+      ScrollTrigger.removeEventListener('refresh', placeReelBall);
+      gsap.set([reelBall, reelBall.firstElementChild], { clearProps: 'all' });
+    });
     return () => { extra.forEach((f) => f()); clear(); };
   });
 

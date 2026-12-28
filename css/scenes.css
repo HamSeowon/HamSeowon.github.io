@@ -257,7 +257,7 @@ section#about.is-staged {
 .is-staged .about-line:nth-of-type(1) { left: 14vw; top: 40%; max-width: min(22em, 46vw); }
 .is-staged .about-line:nth-of-type(2) { right: 9vw; top: 50%; max-width: min(17em, 34vw); }
 .is-staged .about-line:nth-of-type(3) { left: 0; right: 0; top: 46%; margin-inline: auto; max-width: min(25em, 58vw); text-align: center; }
-.is-staged .about-label { position: absolute; left: 14vw; top: calc(40% - 44px); margin: 0; }
+#about.is-staged .about-label { position: absolute; left: 14vw; top: calc(40% - 44px); margin: 0; }
 .is-staged .hero-actions { position: absolute; left: 0; right: 0; top: calc(46% + 9.5rem); justify-content: center; }
 
 /* 폰: 문장마다 화면 하나 가까이 차지하고, 셋째 문장 둘레에 들판 */
@@ -270,4 +270,202 @@ section#about.is-staged {
   #about .hero-actions { position: relative; padding: 0 12% 34svh; }
   #about .btn { justify-content: center; }
   #daisyField { display: block; position: absolute; left: 0; bottom: 0; }
+}
+
+/* ---------- 카세트 갤러리 ---------- */
+section#portfolio {
+  max-width: none;
+  padding: 96px 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+  text-align: center;
+}
+/* 공 장면 안에 들어갔을 때 */
+section#portfolio.is-staged {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#portfolio .about-label { margin: 0 0 28px; }
+
+.tape-deck {
+  --tw: 240px;                          /* 카세트 폭. 나머지 크기는 모두 여기에 비례 */
+  --u: calc(var(--tw) / 240);
+  --r: calc(var(--tw) * 1.71);          /* 원통 반지름 */
+  --d: calc(28 * var(--u));             /* 카세트 두께 */
+  position: relative;
+  width: 100%;
+}
+.is-staged .tape-deck { --tw: min(240px, 27svh); }
+.tape-view {
+  width: min(100%, calc(var(--tw) * 2.67));
+  margin-inline: auto;
+  padding-block: calc(24 * var(--u)) calc(44 * var(--u));
+  overflow: clip;                       /* 옆 카세트 때문에 가로 스크롤이 생기지 않게 */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  --fade: linear-gradient(90deg, transparent 2%, rgba(0, 0, 0, 0.35) 9%, #000 22%, #000 78%, rgba(0, 0, 0, 0.35) 91%, transparent 98%);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+.tape-ring {
+  position: relative;
+  height: calc(var(--tw) * 1.5);
+  transform-style: preserve-3d;
+  /* 가운데 카세트의 앞면이 화면 높이(z = 0)에 오도록 원통을 뒤로 밀고 돌림 */
+  transform: perspective(1800px) translateZ(calc(var(--r) * -1)) rotateY(var(--turn, 0deg));
+  transition: transform var(--dur-carousel) var(--ease-soft);
+}
+.tape {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--tw) / 2);
+  width: var(--tw);
+  height: 100%;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--angle)) translateZ(var(--r));
+  transition: visibility 0s;
+  --band: var(--pal-2);
+}
+.tape.is-soon { --band: var(--ink); }
+.tape.is-soon.is-current { cursor: default; }
+.tape.is-far { visibility: hidden; transition: visibility 0s var(--dur-carousel); }
+.tape-front,
+.tape-side { position: absolute; top: 0; height: 100%; backface-visibility: hidden; }
+.tape-front {
+  left: 0;
+  width: 100%;
+  display: flex;
+  padding: calc(6 * var(--u));
+  border: 1px solid var(--pal-1);
+  border-radius: calc(6 * var(--u));
+  background: linear-gradient(125deg, rgba(var(--paper-rgb), 0.95), rgba(var(--pal-2-rgb), 0.22) 45%, rgba(var(--paper-rgb), 0.9) 60%), var(--paper);
+  box-shadow: 0 1px 2px rgba(var(--pal-5-rgb), 0.25), 0 8px 16px rgba(var(--pal-5-rgb), 0.16), 0 20px 30px rgba(var(--pal-5-rgb), 0.16);
+}
+/* 옆면: 돌아가는 동안 두께가 보임 */
+.tape-side { width: var(--d); background: linear-gradient(90deg, var(--pal-1) 22%, var(--band) 22% 78%, var(--pal-1) 78%); }
+.tape-side.is-left { left: 0; transform-origin: left; transform: rotateY(90deg); backface-visibility: visible; }
+.tape-side.is-right { right: 0; transform-origin: right; transform: rotateY(-90deg); backface-visibility: visible; }
+.tape-spine {
+  flex: none;
+  width: calc(26 * var(--u));
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 700 calc(11 * var(--u)) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  background: var(--band);
+}
+.is-soon .tape-spine { color: var(--paper); }
+.tape-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  padding: calc(12 * var(--u));
+  background: var(--paper);
+}
+.tape-brand { margin: 0; text-align: right; font: 400 calc(9.5 * var(--u)) / 1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.tape-reels {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(9 * var(--u)) calc(16 * var(--u));
+  border: 1px solid var(--pal-5);
+  border-radius: calc(10 * var(--u));
+  background: rgba(var(--pal-2-rgb), 0.25);
+}
+.reel { position: relative; width: calc(60 * var(--u)); height: calc(60 * var(--u)); }
+.reel svg { display: block; width: 100%; height: 100%; }
+.reel .pack { fill: var(--pal-4); }
+.reel .hub { fill: var(--paper); stroke: var(--pal-5); }
+.reel .tooth { fill: var(--pal-4); }
+@keyframes reel { to { transform: rotate(-360deg); } }
+.is-playing .tape.is-current .reel svg { animation: reel 3.2s linear infinite; }
+.tape-title {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: calc(8 * var(--u));
+  border: calc(3 * var(--u)) solid var(--ink);
+  text-align: right;
+}
+.is-soon .tape-title { justify-content: center; text-align: center; }
+.tape-title span {
+  flex: none;
+  white-space: pre;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 75%;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--title);
+}
+.tape-foot { display: flex; align-items: center; justify-content: space-between; font: 700 calc(10 * var(--u)) / 1 var(--font-mono); white-space: nowrap; }
+.tape-pill { padding: calc(5 * var(--u)) calc(9 * var(--u)); border: 1.5px solid var(--ink); border-radius: 99px; text-transform: uppercase; font-size: calc(9 * var(--u)); transition: background var(--dur-fast), color var(--dur-fast); }
+.tape.is-live.is-current:hover .tape-pill { background: var(--ink); color: var(--paper); }
+.tape:focus-visible .tape-front { outline: 3px solid var(--pal-4); outline-offset: 4px; }
+
+.tape-arrow {
+  position: absolute;
+  top: calc(var(--tw) * 0.75 + 24 * var(--u) - 24px);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background var(--dur-fast);
+}
+.tape-arrow:hover { background: rgba(var(--pal-2-rgb), 0.35); }
+.tape-arrow:focus-visible { outline: 3px solid var(--pal-4); }
+.tape-arrow svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tape-prev { left: calc(50% - var(--tw) * 1.34 - 64px); }
+.tape-next { right: calc(50% - var(--tw) * 1.34 - 64px); }
+
+/* 폰과 움직임 줄이기에서만 쓰는 공 (데스크톱은 첫 화면의 공이 그대로 들어옴) */
+.reel-ball { display: none; position: absolute; pointer-events: none; }
+.reel-ball img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.tape-caption { width: min(24rem, 100% - 48px); min-height: 8.6rem; margin-inline: auto; padding-top: 14px; border-top: 1px solid var(--ink); text-align: left; }
+.tape-caption p, .tape-caption h3 { margin: 0; }
+.cap-meta { font: 400 0.75rem / 1.5 var(--font-mono); text-transform: uppercase; color: var(--pal-4); }
+.tape-caption .cap-name { margin-top: 4px; font: 700 1.05rem / 1.4 var(--font-body); color: var(--ink); }
+.tape-caption .cap-line { margin-top: 4px; font-size: 0.9rem; line-height: 1.5; color: var(--pal-4); }
+.cap-links { display: flex; gap: 20px; padding-top: 8px; font-size: 0.9rem; font-weight: 600; }
+.cap-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 1279px) { .tape-deck { --tw: 220px; } .is-staged .tape-deck { --tw: min(220px, 27svh); } }
+@media (max-width: 767px) {
+  .tape-deck { --tw: 170px; --r: calc(var(--tw) * 1.55); }
+  .reel-ball { display: block; }
+  /* 카세트 양옆 자리가 없어서 화살표를 설명 줄 위로 */
+  .tape-arrow { top: calc(var(--tw) * 1.5 + 40 * var(--u)); }
+  .tape-prev { left: calc(50% - 56px); }
+  .tape-next { right: calc(50% - 56px); }
+  .tape-caption { margin-top: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tape-ring { transition: none; }
+  .tape.is-far { transition: none; }
 }
