@@ -22,10 +22,11 @@ def shade(rgb, n, gloss=0.5, power=50, L=LIGHT):
     return c + (255 - c) * spec
 
 
-def save(name, col, a):
+def save(name, col, a, crop=True):
     im = Image.fromarray(np.dstack([col, a * 255]).clip(0, 255).astype('uint8'), 'RGBA')
     im = im.convert('RGBa').resize((im.width // 2, im.height // 2), Image.LANCZOS).convert('RGBA')
-    im = im.crop(im.getchannel('A').getbbox())
+    if crop:
+        im = im.crop(im.getchannel('A').getbbox())
     im.save(f'{OUT}/float-{name}.webp', quality=90, alpha_quality=95, method=6)
     print(name, *im.size)
 
@@ -51,8 +52,15 @@ def ball(S=800):
     line = np.clip((0.062 - d) / 0.012, 0, 1)[..., None]
     felt = nd.gaussian_filter(np.random.default_rng(7).normal(size=(S, S)), 1.6)[..., None] * 14
     green = np.array([186, 240, 12.]) + felt          # 쨍한 형광 연두
-    col = shade(green, n, 0.30, 18) * (1 - line) + shade([255, 255, 250], n, 0.2, 18) * line
-    save('tennis-ball', col, np.clip((1 - np.sqrt(rr)) * R / 1.5, 0, 1))
+    edge = np.clip((1 - np.sqrt(rr)) * R / 1.5, 0, 1)
+    # 굴러갈 때 빛은 그대로 있도록 두 장으로 나눔: 색·솔기(회전) / 명암(고정)
+    save('tennis-ball', green * (1 - line) + np.array([255, 255, 250.]) * line, edge, crop=False)
+    diff = np.clip(n @ LIGHT, 0, 1)
+    H = (LIGHT + [0, 0, 1]) / np.linalg.norm(LIGHT + [0, 0, 1])
+    k = np.clip(0.60 + 0.46 * diff + 0.10 * np.clip(n[..., 1], 0, 1), 0, 1)
+    s = np.clip(n @ H, 0, 1) ** 18 * 0.28
+    a = 1 - k * (1 - s)
+    save('tennis-ball-light', np.repeat((255 * s / np.maximum(a, 1e-6))[..., None], 3, 2), a * edge, crop=False)
 
 
 def racket():

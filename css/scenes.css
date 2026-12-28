@@ -137,19 +137,73 @@ section.sky-hero {
   top: var(--y);
   width: calc(var(--w) * 1vw);
   height: auto;
-  rotate: var(--r);
+  /* --fy, --fr: 스크롤로 떨어지고 도는 값, --k: 떠다니는 세기 (js/ball.js가 바꿈) */
+  translate: 0 var(--fy, 0px);
+  rotate: calc(var(--r) + var(--fr, 0deg));
   opacity: 0.65;               /* 타이틀보다 눈에 덜 띄게 */
   animation: drift var(--dur) var(--ease-float) var(--delay) infinite alternate;
 }
 /* 테니스공은 다음 단계의 가이드라서 조금 더 또렷하게 */
-#tennisBall { opacity: 0.85; }
+#tennisBall { opacity: 0.85; aspect-ratio: 1; animation: none; }
+.drift { animation: drift var(--dur) var(--ease-float) var(--delay) infinite alternate; }
+#ballSquash { position: relative; }
+#ballSquash img { display: block; width: 100%; height: auto; }
+#ballSquash .ball-light { position: absolute; inset: 0; }
+#racket { aspect-ratio: 747 / 890; animation: none; transform-origin: 92% 4%; }   /* 손잡이 끝을 중심으로 휘두름 */
+#racketFace {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 라켓 축(그림에서 38도)을 기준으로 폭만 줄여 면이 비스듬히 보이게 함 */
+  transform: rotate(38deg) scaleX(var(--face, 1)) rotate(-38deg);
+}
+#hitBurst {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.ball-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #C8F03C;           /* 공과 같은 연두 */
+  opacity: 0;
+}
+
+/* 공 그림자와, 튕긴 자리에서 내려가는 점선. 스크롤 장면에서만 보임 */
+#ballShadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pal-5);
+  filter: blur(4px);
+  opacity: 0;
+}
+#ballTrail {
+  position: absolute;
+  left: calc(50% - 1.5px);
+  top: calc(70% + 44px);
+  bottom: 0;
+  width: 3px;
+  background: repeating-linear-gradient(var(--pal-5) 0 6px, transparent 6px 16px);
+  clip-path: inset(0 0 100% 0);
+}
 /* 테니스공: 화면 비율이 달라도 왼쪽 아래 코너에 있게 아래쪽 기준으로 배치 */
 .floater.from-bottom { top: auto; bottom: var(--y); }
 /* 위아래 + 좌우 + 살짝 회전. 개체마다 주기와 시작점이 달라 제각각 떠다님 */
 @keyframes drift {
-  0%   { transform: translate(0, calc(var(--float-amp) * -1.2)) rotate(-3deg); }
-  50%  { transform: translate(var(--dx), 0) rotate(1deg); }
-  100% { transform: translate(0, calc(var(--float-amp) * 1.2)) rotate(4deg); }
+  0%   { transform: translate(0, calc(var(--float-amp) * -1.2 * var(--k, 1))) rotate(calc(-3deg * var(--k, 1))); }
+  50%  { transform: translate(calc(var(--dx) * var(--k, 1)), 0) rotate(calc(1deg * var(--k, 1))); }
+  100% { transform: translate(0, calc(var(--float-amp) * 1.2 * var(--k, 1))) rotate(calc(4deg * var(--k, 1))); }
 }
 
 @media (max-width: 767px) {
@@ -168,7 +222,8 @@ section.sky-hero {
 
 /* 움직임 줄이기 설정: 떠다니는 움직임 끄기 (그림은 그대로 보임) */
 @media (prefers-reduced-motion: reduce) {
-  .floater { animation: none; }
+  .floater,
+  .drift { animation: none; }
 }
 
 /* ---------- 소개 문단 (임시) ---------- */
