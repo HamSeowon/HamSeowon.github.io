@@ -29,7 +29,6 @@
   gsap.ticker.lagSmoothing(0);
 
   // 같은 페이지 안의 앵커 링크(#about 등)도 Lenis로 부드럽게 이동
-  const NAV_HEIGHT = 72; // 고정 내비 높이만큼 덜 내려가서 제목이 가려지지 않게
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const hash = link.getAttribute('href');
@@ -37,7 +36,7 @@
       const target = document.querySelector(hash);
       if (!target) return;
       event.preventDefault();
-      lenis.scrollTo(target, { offset: -NAV_HEIGHT - 16 });
+      lenis.scrollTo(target, { offset: -24 });
       history.pushState(null, '', hash); // 주소창에 #about 등을 남겨서 뒤로 가기·공유 가능
     });
   });

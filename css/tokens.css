@@ -25,7 +25,6 @@
   /* --- 글꼴 (8.1장) --- */
   --font-body: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, sans-serif;  /* 본문 */
   --font-display: "Archivo", "Archivo Black", "Arial Black", sans-serif;  /* 굵은 제목, 카세트 제목 */
-  --font-hero: "Fredoka", "Archivo", sans-serif;                          /* 히어로 SELENE / HAM만 */
   --font-mono: "Space Mono", ui-monospace, Menlo, monospace;              /* 캡션, 번호, 툴 이름 */
 
   /* --- 움직임 (5.3장: 굉장히 부드럽게, 물이 흐르듯이) --- */

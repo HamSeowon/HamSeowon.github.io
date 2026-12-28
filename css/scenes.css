@@ -1,5 +1,5 @@
 /* ===== 장면 스타일 =====
-   Phase 1: 하늘 히어로, 금속 타이틀, 태그라인, 떠 있는 오브젝트, Lenis 설정
+   Phase 1: 하늘 사진 히어로, 비눗방울 타이틀, 태그라인, 떠 있는 오브젝트, Lenis 설정
    Phase 2~5에서 전환, 소개, 캐러셀 스타일이 이어서 들어옵니다. */
 
 /* ---------- Lenis (부드러운 스크롤) 기본 설정 ---------- */
@@ -16,16 +16,16 @@ html.lenis {
   overflow: hidden;
 }
 
-/* 앵커로 이동했을 때 제목이 고정 내비(72px)에 가려지지 않게 */
+/* 앵커로 이동했을 때 제목 위에 여백을 조금 남김 */
 section[id] {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 24px;
 }
 
 /* ---------- 하늘 히어로 ---------- */
 /* style.css의 section 카드 모양(테두리, 둥근 모서리, 최대 폭)을 히어로에서만 풀어 줌 */
 section.sky-hero {
   max-width: none;
-  margin: -72px 0 48px;        /* 내비 뒤까지 하늘이 이어지게 위로 72px 당김 */
+  margin: 0 0 48px;
   padding: 0;
   border: none;
   border-radius: 0;
@@ -35,158 +35,140 @@ section.sky-hero {
   min-height: 100svh;          /* 폰 주소창 높이를 뺀 실제 화면 높이 */
   display: flex;
   align-items: center;
-  overflow: hidden;            /* 구름·오브젝트가 화면 밖으로 넘쳐도 가로 스크롤이 생기지 않게 */
+  overflow: hidden;            /* 별·오브젝트가 화면 밖으로 넘쳐도 가로 스크롤이 생기지 않게 */
   isolation: isolate;          /* 안쪽 z-index를 히어로 안에서만 계산 */
 }
 
-/* 하늘 레이어: 위는 안개 하늘색, 아래로 갈수록 흰색 (Phase 1 작업 4) */
+/* 하늘 레이어: 사용자가 고른 하늘 사진. 사진이 뜨기 전에는 안개 하늘색이 보임 */
 .sky {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: linear-gradient(180deg, var(--pal-2) 0%, var(--pal-2) 18%, var(--paper) 100%);
+  background: var(--pal-2) url("../assets/hero/sky.webp") center / cover no-repeat;
 }
 
-/* 구름: 흰 원을 흐리게 번지게 한 placeholder (나중에 PNG로 교체 가능). 움직이지 않음 */
-.cloud {
+/* 오른쪽 아래 코너의 흐릿한 별 무리. 움직이지 않음 */
+.sky-stars {
   position: absolute;
-  border-radius: 50%;
-  background: var(--paper);
-  filter: blur(28px);
+  right: 0;
+  bottom: 0;
+  width: min(52vw, 900px);
+  height: auto;
+  fill: color-mix(in srgb, var(--pal-2) 62%, var(--paper));  /* 하늘색에 흰색을 섞은 연한 별 */
   opacity: 0.9;
+  filter: blur(2.5px) drop-shadow(0 0 5px rgba(var(--paper-rgb), 0.9));
 }
-.cloud.c1 { width: 42vw; height: 13vw; left: -8vw;  top: 14%; }
-.cloud.c2 { width: 30vw; height: 9vw;  left: 38vw;  top: 6%;  opacity: 0.7; }
-.cloud.c3 { width: 36vw; height: 11vw; right: -6vw; top: 34%; }
-.cloud.c4 { width: 50vw; height: 14vw; left: 10vw;  bottom: 6%; opacity: 0.8; }
-.cloud.c5 { width: 26vw; height: 8vw;  right: 8vw;  bottom: 18%; opacity: 0.6; }
 
 /* 타이틀과 태그라인이 들어가는 안쪽 */
 .sky-hero-inner {
   position: relative;
   z-index: 1;
   width: 100%;
-  padding-top: 72px;           /* 위로 당긴 만큼 내비 높이를 다시 비워 둠 */
+  text-align: center;
 }
 
-/* ---------- SELENE / HAM 금속 타이틀 (10.1) ---------- */
+/* ---------- SELENE / HAM 비눗방울 타이틀 ---------- */
+/* 투명 이미지라 뒤의 하늘이 그대로 비침. 두 줄의 글자 크기가 같도록 같은 배율(--title-w)로 줄임 */
 .hero-title {
-  font-family: var(--font-hero);       /* Fredoka 700: 둥근 풍선 느낌 */
-  font-weight: 700;
-  font-size: clamp(56px, 14vw, 210px); /* 1440px에서 약 200px, 한 줄에 한 단어씩 */
-  line-height: 0.86;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  text-align: left;
-  margin-bottom: 32px;
+  --title-w: clamp(300px, 56vw, 980px);          /* SELENE 이미지 폭 */
+  margin: 0;
+  line-height: 0;
 }
-
-.hero-title-line {
+.hero-title img {
   display: block;
-  width: fit-content;
-  /* 크롬 반사: 흰색 → 하늘색 → 토프(어두운 띠) → 흰색 → 하늘색 순서로 가로 띠를 쌓음 */
-  background: linear-gradient(
-    180deg,
-    var(--paper) 0%,
-    var(--paper) 16%,
-    var(--pal-2) 40%,
-    var(--pal-5) 54%,
-    var(--paper) 66%,
-    var(--pal-2) 86%,
-    var(--paper) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  /* 글자 윤곽: text-stroke는 가변 글꼴의 겹친 조각 선(H, A 안쪽)까지 그려서 쓰지 않음.
-     대신 사방 1px 그림자로 얇은 테두리 + 아래쪽 그림자로 부푼 두께감 */
-  filter:
-    drop-shadow(0 0 1px rgba(var(--pal-4-rgb), 0.7))
-    drop-shadow(0 2px 0 rgba(var(--pal-4-rgb), 0.45))
-    drop-shadow(0 14px 22px rgba(var(--pal-4-rgb), 0.28));
+  margin-inline: auto;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(var(--pal-4-rgb), 0.3));
+}
+.title-selene { width: var(--title-w); }
+.title-ham {
+  width: calc(var(--title-w) * 1179 / 1834);
+  margin-top: calc(var(--title-w) * -0.034);
 }
 
 /* ---------- 태그라인 ---------- */
-/* 흰 글씨를 하늘 위에 바로 올리면 대비가 약 1.9:1이라 읽기 어려움 →
-   검은 띠 위에 흰 글씨를 올려 대비 약 18:1 확보 (3.3 콜라주의 "검은 블록 위 흰 글씨" 방식) */
+.hero-tagline { margin-top: clamp(44px, 6.5vw, 100px); }
+
+/* 상단 링크와 태그라인: 같은 글꼴·크기·흰색 (사용자 선택) */
+.hero-nav a,
 .hero-tagline {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: clamp(11px, 1vw, 14px);
-  letter-spacing: 0.08em;
-  line-height: 1.5;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.6;
   color: var(--paper);
-  background: var(--ink);
-  padding: 6px 12px;
+  text-wrap: balance;
 }
 
-/* ---------- 떠 있는 오브젝트 placeholder 6개 ---------- */
+/* ---------- 가운데 정렬 내비 ---------- */
+.hero-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-top: 24px;
+}
+.hero-nav nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 28px);
+}
+.hero-nav a {
+  padding: 10px 12px;
+}
+.hero-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ---------- 양옆을 떠다니는 오브젝트 ---------- */
 .hero-objects {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 0;                  /* 타이틀보다 뒤 */
   pointer-events: none;        /* 장식이라 클릭을 막지 않음 */
 }
-
-/* 바깥 .obj는 자리만 잡음 (Phase 3에서 GSAP 낙하가 이 요소를 움직임),
-   안쪽 svg가 위아래로 떠 있는 움직임을 담당 → 두 움직임이 서로 덮어쓰지 않음 */
-.obj {
+.floater {
+  --side: calc(var(--x) * 1vw);
   position: absolute;
-  width: var(--size, 100px);
-  aspect-ratio: 1;
+  top: var(--y);
+  width: calc(var(--w) * 1vw);
+  height: auto;
+  rotate: var(--r);
+  opacity: 0.65;               /* 타이틀보다 눈에 덜 띄게 */
+  animation: drift var(--dur) var(--ease-float) var(--delay) infinite alternate;
 }
-.obj svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 14px 10px rgba(var(--pal-5-rgb), 0.35));  /* 바닥 그림자: 토프 */
-}
-
-/* 위치: 타이틀(왼쪽 가운데)을 가리지 않도록 오른쪽 열과 위·아래 띠에만 배치 */
-.obj-ball    { left: 77%; top: 18%; --size: 92px; }
-.obj-coffee  { left: 85%; top: 47%; --size: 118px; }
-.obj-martini { left: 72%; top: 66%; --size: 112px; }
-.obj-bag     { left: 56%; top: 11%; --size: 100px; }
-.obj-pudding { left: 7%;  top: 80%; --size: 96px; }
-.obj-sushi   { left: 40%; top: 82%; --size: 112px; }
-
-/* 위아래로 떠 있는 움직임: 진폭 12px, 주기 4초 (6장) */
-@keyframes float {
-  0%, 100% { transform: translateY(calc(var(--float-amp) * -1)); }
-  50%      { transform: translateY(var(--float-amp)); }
+/* 테니스공은 다음 단계의 가이드라서 조금 더 또렷하게 */
+#tennisBall { opacity: 0.85; }
+/* 테니스공: 화면 비율이 달라도 왼쪽 아래 코너에 있게 아래쪽 기준으로 배치 */
+.floater.from-bottom { top: auto; bottom: var(--y); }
+/* 위아래 + 좌우 + 살짝 회전. 개체마다 주기와 시작점이 달라 제각각 떠다님 */
+@keyframes drift {
+  0%   { transform: translate(0, calc(var(--float-amp) * -1.2)) rotate(-3deg); }
+  50%  { transform: translate(var(--dx), 0) rotate(1deg); }
+  100% { transform: translate(0, calc(var(--float-amp) * 1.2)) rotate(4deg); }
 }
 
-/* 한 화면에서 움직이는 요소는 4개까지만 (1.1 "5개 이상 금지") → 6개 중 4개만 띄움, 나머지 2개는 정지 */
-.obj.is-floating svg {
-  animation: float var(--float-period) var(--ease-float) infinite;
-  will-change: transform;
-}
-/* 모두 같은 박자로 움직이지 않게 시작 시점을 엇갈림 */
-.obj-ball.is-floating svg    { animation-delay: 0s; }
-.obj-coffee.is-floating svg  { animation-delay: -1.4s; }
-.obj-bag.is-floating svg     { animation-delay: -2.6s; }
-.obj-pudding.is-floating svg { animation-delay: -0.7s; }
-
-/* 태블릿·폰: 오브젝트를 작게 (세부 배치는 Phase 6) */
-@media (max-width: 1279px) {
-  .obj { width: calc(var(--size, 100px) * 0.75); }
-}
 @media (max-width: 767px) {
-  /* 폰: 14vw로는 타이틀이 화면 폭의 절반밖에 안 돼서, SELENE이 화면 폭을 거의 채우도록 22vw로 키움 */
-  .hero-title { font-size: 22vw; }
-  .obj { width: calc(var(--size, 100px) * 0.55); }
-  .obj-coffee  { left: 78%; top: 28%; }   /* 커진 타이틀과 겹치지 않게 위로 */
-  .obj-bag     { left: 62%; top: 12%; }
-  .obj-martini { left: 74%; top: 74%; }
+  .hero-title { --title-w: 94vw; }        /* 폰: SELENE이 화면 폭을 거의 채움 */
+  .sky-stars { width: 88vw; }
+  .hero-nav a { padding-inline: 8px; }
+  /* 폰은 양옆 자리가 없어서 타이틀 위아래에 모음 */
+  .floater {
+    --side: calc(var(--mx) * 1vw);
+    top: var(--my);
+    width: calc(var(--mw) * 1vw);
+  }
+  .floater.from-bottom { bottom: var(--my); }
+  .floater.wide-only { display: none; }
 }
 
-/* 움직임 줄이기 설정: 떠 있는 움직임 끄기 (내용은 그대로 보임) */
+/* 움직임 줄이기 설정: 떠다니는 움직임 끄기 (그림은 그대로 보임) */
 @media (prefers-reduced-motion: reduce) {
-  .obj.is-floating svg {
-    animation: none;
-  }
+  .floater { animation: none; }
 }
 
 /* ---------- 소개 문단 (임시) ---------- */

@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <!-- 글꼴 (8.1): Archivo(제목), Fredoka(히어로만), Space Mono(캡션). Inter는 제거 -->
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fredoka:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- 글꼴 (8.1): Archivo(제목), Space Mono(캡션). 히어로 이름은 이미지. Inter는 제거 -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <!-- 본문 글꼴: Pretendard (영문·한글) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" />
   <!-- 순서 중요: 토큰(변수) → 기존 스타일 → 장면 스타일 -->
@@ -19,101 +19,64 @@
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container">
-      <a href="#top" class="logo">Selene<span>Ham</span></a>
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <!-- 내비 4개: 소개, 포트폴리오, 깃헙, 링크드인 (Phase 1 작업 3) -->
-      <nav class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="https://github.com/HamSeowon" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener">LinkedIn</a>
-      </nav>
-    </div>
+  <!-- 히어로 위에 얹는 가운데 정렬 링크 4개 (상자·로고 없음) -->
+  <header class="hero-nav">
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="https://github.com/HamSeowon" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
   </header>
 
   <main>
     <!-- ===== 하늘 히어로 (Phase 1) ===== -->
     <section class="sky-hero" id="top" aria-label="Introduction">
-      <!-- 하늘 배경과 구름 (장식) -->
+      <!-- 하늘 사진(.sky 배경)과 오른쪽 아래 별 무리 (장식) -->
       <div class="sky" aria-hidden="true">
-        <span class="cloud c1"></span>
-        <span class="cloud c2"></span>
-        <span class="cloud c3"></span>
-        <span class="cloud c4"></span>
-        <span class="cloud c5"></span>
+        <svg class="sky-stars" viewBox="0 0 736 414" preserveAspectRatio="xMaxYMax meet">
+          <polygon points="588,141 656,206 746,177 705,262 760,339 667,326 611,402 594,310 505,280 588,235" />
+          <polygon points="458,231 474,292 536,306 483,341 488,403 439,364 381,388 403,329 362,282 425,285" />
+          <polygon points="445,74 469,100 503,91 485,122 504,151 470,144 447,171 443,136 411,123 443,109" />
+          <polygon points="275,213 288,235 313,234 297,253 306,277 282,267 263,283 265,257 244,244 268,238" />
+          <polygon points="596,8 600,30 622,37 602,48 602,70 586,55 564,62 574,41 561,23 583,26" />
+          <polygon points="743,52 754,89 792,96 761,118 765,156 734,134 700,150 712,113 686,85 724,86" />
+          <polygon points="288,368 296,400 328,408 301,426 304,458 278,438 248,451 259,420 238,395 271,397" />
+        </svg>
       </div>
 
-      <!-- 떠 있는 오브젝트 placeholder 6개 (SVG, 팔레트 색). Phase 3에서 9개로, Phase 7에서 3D로 교체 -->
-      <!-- is-floating이 붙은 4개만 움직임 (한 화면에 움직이는 요소 5개 미만, 1.1) -->
+      <!-- 양옆을 떠다니는 오브젝트. 라켓·테니스공은 tools/render_tennis.py, 나머지는 tools/cut_floaters.py로 생성.
+           --x: 옆에서 거리(vw), --y: 위에서 거리 (from-bottom은 아래에서), --w: 폭(vw), --r: 기울기 / --mx, --my, --mw: 폰에서의 값
+           #tennisBall은 다음 단계에서 스크롤 가이드 공이 됨 (docs/BALL_GUIDE_PLAN.md) -->
       <div class="hero-objects" aria-hidden="true">
-        <!-- 테니스공: 세이지 몸체 + 검은 솔기 2줄 + 흰 하이라이트 -->
-        <div class="obj obj-ball is-floating">
-          <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="40" fill="var(--pal-3)" stroke="var(--ink)" stroke-width="2.5" />
-            <path d="M20 26 Q48 50 20 74" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
-            <path d="M80 26 Q52 50 80 74" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
-            <ellipse cx="64" cy="30" rx="9" ry="5" fill="var(--paper)" opacity="0.75" transform="rotate(-25 64 30)" />
-          </svg>
-        </div>
-        <!-- 커피잔: 흰 컵 + 연회색 받침 + 토프 김 -->
-        <div class="obj obj-coffee is-floating">
-          <svg viewBox="0 0 100 100">
-            <path d="M38 22 q-4 -6 0 -12 M50 22 q-4 -6 0 -12" fill="none" stroke="var(--pal-5)" stroke-width="2.5" stroke-linecap="round" />
-            <ellipse cx="47" cy="84" rx="36" ry="6" fill="var(--pal-1)" stroke="var(--ink)" stroke-width="2.5" />
-            <path d="M74 44 a11 11 0 0 1 0 22" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" />
-            <path d="M20 34 h54 v28 a20 20 0 0 1 -20 20 h-14 a20 20 0 0 1 -20 -20 z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
-            <ellipse cx="47" cy="34" rx="27" ry="4" fill="var(--pal-5)" stroke="var(--ink)" stroke-width="2.5" />
-          </svg>
-        </div>
-        <!-- 마티니잔: 흰 잔 + 하늘색 술 + 세이지 올리브 (정지) -->
-        <div class="obj obj-martini">
-          <svg viewBox="0 0 100 100">
-            <path d="M16 18 L84 18 L50 56 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
-            <path d="M25 26 L75 26 L50 52 Z" fill="var(--pal-2)" />
-            <line x1="50" y1="56" x2="50" y2="84" stroke="var(--ink)" stroke-width="3" />
-            <ellipse cx="50" cy="86" rx="18" ry="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5" />
-            <line x1="44" y1="10" x2="64" y2="40" stroke="var(--ink)" stroke-width="2" />
-            <circle cx="58" cy="31" r="6" fill="var(--pal-3)" stroke="var(--ink)" stroke-width="2" />
-          </svg>
-        </div>
-        <!-- 핸드백: 연회색 몸체 + 검은 손잡이·잠금 -->
-        <div class="obj obj-bag is-floating">
-          <svg viewBox="0 0 100 100">
-            <path d="M34 42 v-8 a16 16 0 0 1 32 0 v8" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" />
-            <rect x="16" y="40" width="68" height="44" rx="10" fill="var(--pal-1)" stroke="var(--ink)" stroke-width="2.5" />
-            <path d="M16 54 h68" fill="none" stroke="var(--ink)" stroke-width="2" />
-            <rect x="44" y="50" width="12" height="9" rx="2" fill="var(--ink)" />
-          </svg>
-        </div>
-        <!-- 푸딩 모양 케이크: 연회색 몸체 + 토프 캐러멜 + 흰 접시 -->
-        <div class="obj obj-pudding is-floating">
-          <svg viewBox="0 0 100 100">
-            <ellipse cx="50" cy="80" rx="42" ry="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5" />
-            <path d="M30 34 h40 l8 44 h-56 z" fill="var(--pal-1)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
-            <path d="M30 34 h40 l2 10 q-5 7 -10 0 q-5 9 -11 0 q-5 9 -11 0 q-5 7 -12 0 z" fill="var(--pal-5)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
-            <circle cx="50" cy="26" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5" />
-          </svg>
-        </div>
-        <!-- 스시: 흰 밥 + 토프 생선 + 검은 김 (정지) -->
-        <div class="obj obj-sushi">
-          <svg viewBox="0 0 100 100">
-            <rect x="18" y="48" width="64" height="28" rx="13" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5" />
-            <path d="M12 52 q38 -26 76 0 q-38 10 -76 0 z" fill="var(--pal-5)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />
-            <path d="M30 46 l6 -6 M46 42 l6 -6 M62 44 l6 -6" fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round" />
-            <rect x="44" y="44" width="12" height="33" fill="var(--ink)" />
-          </svg>
-        </div>
+        <img class="floater" src="assets/hero/float-blob-left.webp" width="725" height="905" alt="" style="left: var(--side); --x: -2.5; --y: 52%; --w: 17; --r: 0deg; --dur: 11s; --delay: -3s; --dx: 0px; --mx: -6; --my: 72%; --mw: 38;" />
+        <img class="floater" src="assets/hero/float-blob-right.webp" width="619" height="571" alt="" style="right: var(--side); --x: -2.5; --y: 33%; --w: 16; --r: 0deg; --dur: 12s; --delay: -7s; --dx: 0px; --mx: -6; --my: 23%; --mw: 28;" />
+        <img class="floater" src="assets/hero/float-ring.webp" width="1155" height="1485" alt="" style="left: var(--side); --x: 2; --y: 7%; --w: 11.5; --r: -14deg; --dur: 10s; --delay: -2s; --dx: 8px; --mx: 3; --my: 9%; --mw: 25;" />
+        <img class="floater" src="assets/hero/float-ring.webp" width="1155" height="1485" alt="" style="right: var(--side); --x: 3; --y: 49%; --w: 11; --r: 22deg; --dur: 11s; --delay: -6s; --dx: -8px; --mx: 5; --my: 67%; --mw: 22;" />
+        <img class="floater" src="assets/hero/float-star-blue.webp" width="645" height="635" alt="" style="left: var(--side); --x: 9.5; --y: 20%; --w: 11; --r: -8deg; --dur: 8s; --delay: -1s; --dx: 10px; --mx: 20; --my: 19%; --mw: 25;" />
+        <img class="floater" src="assets/hero/float-star-clear.webp" width="739" height="713" alt="" style="left: var(--side); --x: 8.5; --y: 66%; --w: 12; --r: -16deg; --dur: 9.5s; --delay: -5s; --dx: 8px; --mx: 18; --my: 79%; --mw: 27;" />
+        <img class="floater" src="assets/hero/float-star-blue.webp" width="645" height="635" alt="" style="right: var(--side); --x: 10; --y: 66%; --w: 13; --r: 18deg; --dur: 8.5s; --delay: -3s; --dx: -8px; --mx: 16; --my: 76%; --mw: 29;" />
+        <img class="floater" src="assets/hero/float-star-yellow.webp" width="842" height="802" alt="" style="left: var(--side); --x: 2.5; --y: 41%; --w: 7; --r: -18deg; --dur: 7s; --delay: -2s; --dx: 6px; --mx: 6; --my: 28%; --mw: 14;" />
+        <img class="floater" src="assets/hero/float-star-yellow.webp" width="842" height="802" alt="" style="right: var(--side); --x: 4; --y: 82%; --w: 8; --r: -12deg; --dur: 8s; --delay: -1s; --dx: -8px; --mx: 4; --my: 89%; --mw: 16;" />
+        <img class="floater" src="assets/hero/float-racket.webp" width="747" height="890" alt="" style="right: var(--side); --x: -1.5; --y: -2%; --w: 18; --r: 0deg; --dur: 10s; --delay: -3s; --dx: -5px; --mx: -3; --my: 7%; --mw: 33;" />
+        <img id="tennisBall" class="floater from-bottom" src="assets/hero/float-tennis-ball.webp" width="400" height="400" alt="" style="left: var(--side); --x: 17; --y: 11%; --w: 6; --r: 0deg; --dur: 7s; --delay: -2s; --dx: 8px; --mx: 39; --my: 5%; --mw: 13;" />
+        <img class="floater" src="assets/hero/float-ball.webp" width="205" height="213" alt="" style="left: var(--side); --x: 16.5; --y: 55%; --w: 3.6; --r: 0deg; --dur: 7s; --delay: -3s; --dx: 8px; --mx: 42; --my: 70%; --mw: 7;" />
+        <img class="floater" src="assets/hero/float-ball.webp" width="205" height="213" alt="" style="right: var(--side); --x: 21.5; --y: 11%; --w: 3.2; --r: 0deg; --dur: 7.5s; --delay: -6s; --dx: -8px; --mx: 43; --my: 11%; --mw: 7;" />
+        <img class="floater wide-only" src="assets/hero/float-ball.webp" width="205" height="213" alt="" style="right: var(--side); --x: 18.5; --y: 87%; --w: 4.4; --r: 0deg; --dur: 8s; --delay: -2s; --dx: -6px;" />
+        <img class="floater" src="assets/hero/float-bubble-1.webp" width="303" height="303" alt="" style="left: var(--side); --x: 17; --y: 8%; --w: 5.5; --r: 0deg; --dur: 9s; --delay: -6s; --dx: 12px; --mx: 48; --my: 26%; --mw: 10;" />
+        <img class="floater" src="assets/hero/float-bubble-2.webp" width="281" height="281" alt="" style="left: var(--side); --x: 1.2; --y: 31%; --w: 4.2; --r: 0deg; --dur: 8s; --delay: -2s; --dx: 10px; --mx: 4; --my: 21%; --mw: 9;" />
+        <img class="floater wide-only" src="assets/hero/float-bubble-3.webp" width="209" height="209" alt="" style="left: var(--side); --x: 13.5; --y: 45%; --w: 3; --r: 0deg; --dur: 7s; --delay: -5s; --dx: -8px;" />
+        <img class="floater wide-only" src="assets/hero/float-bubble-1.webp" width="303" height="303" alt="" style="left: var(--side); --x: 3; --y: 89%; --w: 4; --r: 30deg; --dur: 8.5s; --delay: -1s; --dx: 10px;" />
+        <img class="floater" src="assets/hero/float-bubble-2.webp" width="281" height="281" alt="" style="right: var(--side); --x: 1.2; --y: 72%; --w: 5.5; --r: 0deg; --dur: 9s; --delay: -4s; --dx: -10px; --mx: 40; --my: 74%; --mw: 9;" />
+        <img class="floater wide-only" src="assets/hero/float-bubble-3.webp" width="209" height="209" alt="" style="right: var(--side); --x: 17.5; --y: 51%; --w: 3.6; --r: 0deg; --dur: 7.5s; --delay: -3s; --dx: 8px;" />
+        <img class="floater" src="assets/hero/float-bubble-3.webp" width="209" height="209" alt="" style="right: var(--side); --x: 21.5; --y: 74%; --w: 2.6; --r: 0deg; --dur: 6.5s; --delay: -2s; --dx: 8px; --mx: 12; --my: 72%; --mw: 6;" />
       </div>
 
       <div class="container sky-hero-inner">
-        <!-- 히어로 타이틀: SELENE / HAM 두 줄, Fredoka 700 금속 질감 (10.1). 화면 낭독기는 "Selene Ham"으로 읽음 -->
-        <h1 class="hero-title" aria-label="Selene Ham">
-          <span class="hero-title-line" aria-hidden="true">SELENE</span>
-          <span class="hero-title-line" aria-hidden="true">HAM</span>
+        <!-- 히어로 타이틀: 투명한 비눗방울 글자 이미지 두 줄 (tools/render_bubble_title.py로 생성). 화면 낭독기는 "Selene Ham"으로 읽음 -->
+        <h1 class="hero-title">
+          <img class="title-selene" src="assets/hero/title-selene.webp" width="1834" height="429" alt="Selene" fetchpriority="high" />
+          <img class="title-ham" src="assets/hero/title-ham.webp" width="1179" height="428" alt="Ham" fetchpriority="high" />
         </h1>
         <!-- 태그라인: 사용자 확정 문구 (2026-12-28) -->
         <p class="hero-tagline">DATA SCIENCE + APPLIED FINANCIAL MODELLING STUDENT</p>
