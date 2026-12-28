@@ -1,38 +1,41 @@
 /* ===== Design tokens ===== */
+/* 색 값은 css/tokens.css의 팔레트 변수로만 연결합니다 (Phase 1). 기존 변수 이름은 그대로 둬서 아래 규칙을 재사용 */
 :root {
-  --bg: #f5f4f0;
-  --surface: #fafaf8;
-  --surface-alt: #ffffff;
-  --text: #1a1a1a;
-  --text-muted: #6b6b6b;
-  --border: rgba(26, 26, 26, 0.08);
-  --border-strong: rgba(26, 26, 26, 0.16);
+  /* --bg는 tokens.css에서 정의 (ColorShift가 바꾸는 값이라 한 곳에만 둠) */
+  --surface: var(--paper);                          /* 카드 면: 흰색 (2.2-5) */
+  --surface-alt: var(--paper);
+  --text: var(--ink);                               /* 본문: 검정 */
+  --text-muted: var(--pal-4);                       /* 보조 글: 짙은 청회색 (흰 배경 위 약 5.6:1) */
+  --border: var(--ink);                             /* 카드·입력 칸 테두리: 검정 (2.2-5) */
+  --border-strong: var(--ink);
 
-  /* steel blue — bars, tags, chart-like accents */
-  --accent: #9dbfcc;
-  --accent-dark: #6e96a6;
-  --accent-soft: rgba(157, 191, 204, 0.22);
+  /* 태그, 차트 같은 보조 강조: 하늘색 계열 */
+  --accent: var(--pal-2);
+  --accent-dark: var(--pal-4);
+  --accent-soft: rgba(var(--pal-2-rgb), 0.3);
 
-  /* bright blue — headline emphasis, CTAs */
-  --highlight: #4a90d9;
-  --highlight-dark: #3574b0;
-  --highlight-soft: rgba(74, 144, 217, 0.14);
+  /* 강조와 버튼: 색이 아니라 검정으로 (2.2-2) */
+  --highlight: var(--ink);
+  --highlight-dark: var(--pal-4);
+  --highlight-soft: rgba(var(--ink-rgb), 0.12);
 
-  --success: #4c8c6b;
-  --error: #c0524a;
+  /* 폼 결과 문구: 팔레트 밖 초록·빨강 대신 청회색·검정 (규칙 4: 새 색 쓰지 않음) */
+  --success: var(--pal-4);
+  --error: var(--ink);
 
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-card: 0 1px 2px rgba(26, 26, 26, 0.03), 0 10px 24px rgba(26, 26, 26, 0.05);
-  --shadow-card-hover: 0 2px 4px rgba(26, 26, 26, 0.05), 0 16px 32px rgba(26, 26, 26, 0.08);
+  --ease: var(--ease-soft);
+  /* 그림자: 토프(--pal-5)를 낮은 투명도로 */
+  --shadow-card: 0 1px 2px rgba(var(--pal-5-rgb), 0.12), 0 10px 24px rgba(var(--pal-5-rgb), 0.14);
+  --shadow-card-hover: 0 2px 4px rgba(var(--pal-5-rgb), 0.16), 0 16px 32px rgba(var(--pal-5-rgb), 0.2);
 
   --max-width: 1080px;
   --max-width-card: 1200px;
-  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font: var(--font-body);                         /* Inter 제거 → Pretendard (8.1) */
 }
 
 /* ===== Reset ===== */
@@ -43,7 +46,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth;  /* Lenis가 켜지면 scenes.css에서 auto로 바꿈 */
 }
 
 body {
@@ -71,6 +74,7 @@ ul {
 
 button {
   font-family: inherit;
+  color: inherit;  /* 브라우저 기본 검정(#000) 대신 --ink를 물려받음 */
 }
 
 .container {
@@ -80,7 +84,7 @@ button {
 }
 
 h1, h2, h3, .logo {
-  font-family: var(--font);
+  font-family: var(--font-display);  /* 제목: 굵은 산세리프 Archivo (1장 타이포 방향) */
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -91,7 +95,7 @@ h1, h2, h3, .logo {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(245, 244, 240, 0.86);
+  background: rgba(var(--paper-rgb), 0.6);  /* 하늘 위에서 비치는 반투명 흰색 */
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -135,7 +139,7 @@ h1, h2, h3, .logo {
 }
 
 .nav-links a.active {
-  color: #ffffff;
+  color: var(--paper);
   background: var(--highlight);
 }
 
@@ -173,14 +177,14 @@ h1, h2, h3, .logo {
 
 .btn-primary {
   background: var(--highlight);
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.05), 0 8px 18px rgba(74, 144, 217, 0.28);
+  color: var(--paper);
+  box-shadow: 0 1px 2px rgba(var(--pal-5-rgb), 0.2), 0 8px 18px rgba(var(--pal-5-rgb), 0.28);
 }
 
 .btn-primary:hover {
   background: var(--highlight-dark);
   transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(26, 26, 26, 0.06), 0 10px 22px rgba(74, 144, 217, 0.32);
+  box-shadow: 0 2px 4px rgba(var(--pal-5-rgb), 0.24), 0 10px 22px rgba(var(--pal-5-rgb), 0.32);
 }
 
 .btn-primary:active {
@@ -225,6 +229,7 @@ section.bare {
 .eyebrow {
   display: inline-block;
   color: var(--highlight);
+  font-family: var(--font-mono);  /* 작은 라벨: Space Mono (8.1) */
   font-weight: 700;
   font-size: 0.82rem;
   letter-spacing: 0.1em;
@@ -347,6 +352,7 @@ section.bare {
 }
 
 .kpi-label {
+  font-family: var(--font-mono);  /* KPI 라벨: Space Mono */
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -378,7 +384,7 @@ section.bare {
   padding: 10px 18px;
   border-radius: var(--radius-pill);
   background: var(--accent);
-  color: #16323d;
+  color: var(--ink);  /* 하늘색 태그 위 검정 글씨 */
   font-size: 0.85rem;
   font-weight: 700;
   transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
@@ -386,7 +392,7 @@ section.bare {
 
 .tag:hover {
   background: var(--accent-dark);
-  color: #ffffff;
+  color: var(--paper);
   transform: translateY(-2px);
 }
 
@@ -650,7 +656,7 @@ section.bare {
   transform: translateY(-2px);
   background: var(--highlight);
   border-color: var(--highlight);
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .footer-note {
@@ -704,7 +710,7 @@ section.bare {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 20px 22px;
-  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);  /* 코드도 Space Mono로 통일 (8.1) */
   font-size: 0.85rem;
   line-height: 1.7;
   color: var(--text);
