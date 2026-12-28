@@ -665,6 +665,11 @@ section.bare {
   gap: 40px;
 }
 
+/* 그리드 칸이 안쪽의 긴 코드 블록 때문에 화면보다 넓어지지 않게 함 (폰 가로 스크롤 방지) */
+.split-grid > * {
+  min-width: 0;
+}
+
 .detail-list {
   display: flex;
   flex-direction: column;
