@@ -8,7 +8,8 @@
 - 4.1 수정 5가지
   1. 이름: 히어로 `SELENE` / `HAM` 두 줄, 로고 `Selene Ham` (사례 페이지 로고도 통일), 저작권 표기는 `Seowon Ham` 유지
   2. 학위: `Data Science Major` + `Minor in Applied Financial Modelling`, 소개 문단의 `Modeling`을 `Modelling`으로 수정
-  3. 지원 시기: `Open to Internships` / `Available May 2027`, 히어로 문구 `Student · Seeking Internships from May 2027` (TODO: 확인 필요)
+  3. 지원 시기: `Open to Internships` / `Available May 2027`
+- 이름 아래 한 줄(히어로 문구 = Phase 1 태그라인): `DATA SCIENCE + APPLIED FINANCIAL MODELLING STUDENT` (사용자 확정, 2026-12-28)
   4. Formspree ID: `xqpbnzww`
   5. 링크: 푸터(index, 사례 페이지)와 연락처의 LinkedIn·GitHub·이메일을 실제 주소로 교체
 - `portfolio.html`을 `index.html#portfolio`로 넘어가는 리다이렉트로 변경
@@ -21,6 +22,5 @@
 
 ## 남은 작업
 - [ ] Tableau 대시보드 401 문제 확인 (사용자: Tableau Public 공유 설정)
-- [ ] 히어로 한 줄 문구 확인 (TODO 주석)
 - [ ] 9.3 도구 중 Emil Kowalski, Impeccable, Taste 스킬은 아직 설치 안 됨 (Playwright는 Python 버전으로 대신 사용)
 - [ ] Phase 1 ~ 8
