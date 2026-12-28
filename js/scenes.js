@@ -36,7 +36,10 @@
       const target = document.querySelector(hash);
       if (!target) return;
       event.preventDefault();
-      lenis.scrollTo(target, { offset: -24 });
+      // 공 장면 안에 들어간 섹션(#about)은 js/ball.js가 스크롤 위치를 알려 줌
+      const staged = window.sceneAnchors && window.sceneAnchors[hash];
+      if (staged) lenis.scrollTo(staged());
+      else lenis.scrollTo(target, { offset: -24 });
       history.pushState(null, '', hash); // 주소창에 #about 등을 남겨서 뒤로 가기·공유 가능
     });
   });

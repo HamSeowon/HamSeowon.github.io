@@ -44,20 +44,10 @@ section.sky-hero {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: var(--pal-2) url("../assets/hero/sky.webp") center / cover no-repeat;
+  overflow: hidden;
+  background: var(--pal-2);    /* 점 그림이 그려지기 전 */
 }
-
-/* 오른쪽 아래 코너의 흐릿한 별 무리. 움직이지 않음 */
-.sky-stars {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(52vw, 900px);
-  height: auto;
-  fill: color-mix(in srgb, var(--pal-2) 62%, var(--paper));  /* 하늘색에 흰색을 섞은 연한 별 */
-  opacity: 0.9;
-  filter: blur(2.5px) drop-shadow(0 0 5px rgba(var(--paper-rgb), 0.9));
-}
+#skyDots { display: block; image-rendering: pixelated; }
 
 /* 타이틀과 태그라인이 들어가는 안쪽 */
 .sky-hero-inner {
@@ -87,7 +77,7 @@ section.sky-hero {
 }
 
 /* ---------- 태그라인 ---------- */
-.hero-tagline { margin-top: clamp(44px, 6.5vw, 100px); }
+.hero-tagline { position: relative; top: 10px; margin-top: clamp(44px, 6.5vw, 100px); }
 
 /* 상단 링크와 태그라인: 같은 글꼴·크기·흰색 (사용자 선택) */
 .hero-nav a,
@@ -114,10 +104,11 @@ section.sky-hero {
 .hero-nav nav {
   display: flex;
   justify-content: center;
-  gap: clamp(4px, 2vw, 28px);
+  gap: clamp(2px, 1.1vw, 16px);
 }
 .hero-nav a {
   padding: 10px 12px;
+  font-size: 0.85rem;
 }
 .hero-nav a:hover {
   text-decoration: underline;
@@ -177,7 +168,7 @@ section.sky-hero {
   opacity: 0;
 }
 
-/* 공 그림자와, 튕긴 자리에서 내려가는 점선. 스크롤 장면에서만 보임 */
+/* 공 그림자. 스크롤 장면에서만 보임 */
 #ballShadow {
   position: absolute;
   left: 0;
@@ -188,14 +179,15 @@ section.sky-hero {
   filter: blur(4px);
   opacity: 0;
 }
-#ballTrail {
+/* 연초록이 공이 닿은 자리(--tx, --ty)에서 물감처럼 번짐. --tr: 번진 반지름 */
+#tint {
   position: absolute;
-  left: calc(50% - 1.5px);
-  top: calc(70% + 44px);
-  bottom: 0;
-  width: 3px;
-  background: repeating-linear-gradient(var(--pal-5) 0 6px, transparent 6px 16px);
-  clip-path: inset(0 0 100% 0);
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-mint);
+  visibility: hidden;
+  -webkit-mask-image: radial-gradient(circle at var(--tx, 20%) var(--ty, 40%), #000 calc(var(--tr, 0) * 1vmax - 60vmax), transparent calc(var(--tr, 0) * 1vmax));
+  mask-image: radial-gradient(circle at var(--tx, 20%) var(--ty, 40%), #000 calc(var(--tr, 0) * 1vmax - 60vmax), transparent calc(var(--tr, 0) * 1vmax));
 }
 /* 테니스공: 화면 비율이 달라도 왼쪽 아래 코너에 있게 아래쪽 기준으로 배치 */
 .floater.from-bottom { top: auto; bottom: var(--y); }
@@ -208,8 +200,7 @@ section.sky-hero {
 
 @media (max-width: 767px) {
   .hero-title { --title-w: 94vw; }        /* 폰: SELENE이 화면 폭을 거의 채움 */
-  .sky-stars { width: 88vw; }
-  .hero-nav a { padding-inline: 8px; }
+  .hero-nav a { padding-inline: 10px; }
   /* 폰은 양옆 자리가 없어서 타이틀 위아래에 모음 */
   .floater {
     --side: calc(var(--mx) * 1vw);
@@ -226,11 +217,57 @@ section.sky-hero {
   .drift { animation: none; }
 }
 
-/* ---------- 소개 문단 (임시) ---------- */
-/* 기존 히어로의 자기소개 문단을 잠시 옮겨 둔 섹션. Phase 2에서 한 줄씩 등장하는 소개 문장으로 교체 */
-.intro-bio {
-  color: var(--text);
-  max-width: 640px;
-  font-size: 1.08rem;
-  margin-bottom: 32px;
+/* ---------- 소개 문장 ---------- */
+.about-label {
+  margin-bottom: 20px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;          /* 상단 링크와 같은 글씨 */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pal-4);
+}
+.about-line {
+  max-width: 27em;
+  margin-bottom: 1.1em;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--pal-4);         /* 검정 대신 청회색: 대비를 부드럽게 (흰 배경에서 약 5.4:1) */
+  text-wrap: pretty;
+}
+#daisyField { display: none; image-rendering: pixelated; pointer-events: none; }
+section#about { border: none; box-shadow: none; }
+
+/* 공 장면 안에 들어갔을 때: 문장마다 한 화면. 첫째는 왼쪽, 둘째는 오른쪽, 셋째는 가운데 */
+section#about.is-staged {
+  position: absolute;
+  inset: 0;
+  z-index: 0;                  /* 들판이 공보다 뒤에 있도록 */
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+.is-staged #daisyField { display: block; position: absolute; left: 0; top: 0; }
+.is-staged .about-line { position: absolute; margin: 0; width: max-content; }
+.is-staged .about-line:nth-of-type(1) { left: 14vw; top: 40%; max-width: min(22em, 46vw); }
+.is-staged .about-line:nth-of-type(2) { right: 9vw; top: 50%; max-width: min(17em, 34vw); }
+.is-staged .about-line:nth-of-type(3) { left: 0; right: 0; top: 46%; margin-inline: auto; max-width: min(25em, 58vw); text-align: center; }
+.is-staged .about-label { position: absolute; left: 14vw; top: calc(40% - 44px); margin: 0; }
+.is-staged .hero-actions { position: absolute; left: 0; right: 0; top: calc(46% + 9.5rem); justify-content: center; }
+
+/* 폰: 문장마다 화면 하나 가까이 차지하고, 셋째 문장 둘레에 들판 */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  section#about { position: relative; padding-block: 0; background: none; }
+  #about .about-label { position: absolute; top: 18svh; }
+  #about .about-line { display: flex; flex-direction: column; justify-content: center; min-height: 72svh; margin: 0; position: relative; }
+  #about .about-line:nth-of-type(2) { padding-left: 18%; }
+  #about .about-line:nth-of-type(3) { min-height: 62svh; padding: 0 6%; text-align: center; }
+  #about .hero-actions { position: relative; padding: 0 12% 34svh; }
+  #about .btn { justify-content: center; }
+  #daisyField { display: block; position: absolute; left: 0; bottom: 0; }
 }

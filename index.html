@@ -32,24 +32,16 @@
         </nav>
       </header>
 
-      <!-- 하늘 사진(.sky 배경)과 오른쪽 아래 별 무리 (장식) -->
-      <div class="sky" aria-hidden="true">
-        <svg class="sky-stars" viewBox="0 0 736 414" preserveAspectRatio="xMaxYMax meet">
-          <polygon points="588,141 656,206 746,177 705,262 760,339 667,326 611,402 594,310 505,280 588,235" />
-          <polygon points="458,231 474,292 536,306 483,341 488,403 439,364 381,388 403,329 362,282 425,285" />
-          <polygon points="445,74 469,100 503,91 485,122 504,151 470,144 447,171 443,136 411,123 443,109" />
-          <polygon points="275,213 288,235 313,234 297,253 306,277 282,267 263,283 265,257 244,244 268,238" />
-          <polygon points="596,8 600,30 622,37 602,48 602,70 586,55 564,62 574,41 561,23 583,26" />
-          <polygon points="743,52 754,89 792,96 761,118 765,156 734,134 700,150 712,113 686,85 724,86" />
-          <polygon points="288,368 296,400 328,408 301,426 304,458 278,438 248,451 259,420 238,395 271,397" />
-        </svg>
-      </div>
+      <!-- 점 그림 하늘과 오른쪽 아래 별 무리 (장식). 그림은 js/sky.js -->
+      <div class="sky" aria-hidden="true"><canvas id="skyDots"></canvas></div>
 
       <!-- 양옆을 떠다니는 오브젝트. 라켓·테니스공은 tools/render_tennis.py, 나머지는 tools/cut_floaters.py로 생성.
            --x: 옆에서 거리(vw), --y: 위에서 거리 (from-bottom은 아래에서), --w: 폭(vw), --r: 기울기 / --mx, --my, --mw: 폰에서의 값
            #tennisBall은 다음 단계에서 스크롤 가이드 공이 됨 (docs/BALL_GUIDE_PLAN.md) -->
+      <!-- 첫 문장에서 번지는 연초록 배경 -->
+      <div id="tint" aria-hidden="true"></div>
+
       <div class="hero-objects" aria-hidden="true">
-        <div id="ballTrail"></div>
         <div id="ballShadow"></div>
         <div class="ball-ghost"></div><div class="ball-ghost"></div><div class="ball-ghost"></div><div class="ball-ghost"></div><div class="ball-ghost"></div>
         <img class="floater" src="assets/hero/float-blob-left.webp" width="725" height="905" alt="" style="left: var(--side); --x: -2.5; --y: 52%; --w: 17; --r: 0deg; --dur: 11s; --delay: -3s; --dx: 0px; --mx: -6; --my: 72%; --mw: 38;" />
@@ -101,22 +93,19 @@
       </div>
     </section>
 
-    <!-- ===== 소개 (임시) ===== -->
-    <!-- 기존 히어로의 자기소개 문단과 버튼을 옮겨 둔 섹션. Phase 2에서 한 줄씩 등장하는 소개 문장(10.2)으로 교체 -->
+    <!-- ===== 소개 ===== -->
+    <!-- 데스크톱·태블릿에서는 js/ball.js가 이 섹션을 히어로 안으로 옮겨, 공이 닿을 때 한 줄씩 보여 줌.
+         폰·움직임 줄이기·JS 없음에서는 이 자리에 그대로 보임 -->
     <section id="about">
-      <div class="container">
-        <p class="eyebrow reveal">About</p>
-        <h2 class="section-title reveal">Selene Ham</h2>
-        <p class="intro-bio reveal">
-          <!-- 부전공 표기: Modelling (사용자 답변, 4.1-2) -->
-          Hello! I am a third year student at Western University, majoring in Data Science with a minor in Applied Financial Modelling.
-          As a fun fact, I first started coding when I was 12 because I LOVED playing Minecraft. So my first programming language was Java.
-          You can check out the plugins I created back then on my GitHub page.
-        </p>
-        <div class="hero-actions reveal">
-          <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
-          <a href="#contact" class="btn btn-secondary">Contact Me</a>
-        </div>
+      <canvas id="daisyField" aria-hidden="true"></canvas>
+      <h2 class="about-label">About</h2>
+      <!-- 부전공 표기: Modelling (사용자 답변, 4.1-2) -->
+      <p class="about-line">Hello! I am a third year student at Western University, majoring in Data Science with a minor in Applied Financial Modelling.</p>
+      <p class="about-line">As a fun fact, I first started coding when I was 12 because I LOVED playing Minecraft.</p>
+      <p class="about-line">So my first programming language was Java. You can check out the plugins I created back then on my GitHub page.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
+        <a href="#contact" class="btn btn-secondary">Contact Me</a>
       </div>
     </section>
 
@@ -272,6 +261,10 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/script.js"></script>
   <script src="js/scenes.js"></script>
+  <script src="js/data/clouds.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/data/daisies.js"></script>
+  <script src="js/field.js"></script>
   <script src="js/ball.js"></script>
 </body>
 </html>

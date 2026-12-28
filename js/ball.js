@@ -1,5 +1,5 @@
 // ===== 테니스공 장면 (docs/BALL_GUIDE_PLAN.md) =====
-// 공이 튀어 오름 → 라켓이 내리침(스매시) → 바닥에 꽂혀 크게 튀어 오르는 동안 하늘이 걷힘 → 튕기다 멈춤.
+// 공이 튀어 오름 → 라켓이 내리침(스매시) → 바닥에 꽂혀 크게 튀어 오르는 동안 하늘이 걷힘 → 소개 문장을 한 화면에 하나씩 안내. 둘째로 넘어갈 때 데이지 들판(js/field.js)이 자라남.
 // 데스크톱·태블릿: 화면을 고정하고 스크롤로 진행. 단, 치는 구간(AUTO)은 스크롤 속도와 상관없이 실제 속도로 재생
 // 폰: 고정 없이 한 번 자동 재생 / 움직임 줄이기: 실행 안 함
 
@@ -16,12 +16,24 @@
   const face = $('#racketFace');           // 라켓 면의 기울기
   const burst = $('#hitBurst');
   const shadow = $('#ballShadow');
-  const trail = $('#ballTrail');
+  const tint = $('#tint');
+  const about = $('#about');
+  const canvas = $('#daisyField');
+  const field = window.createDaisyField ? window.createDaisyField(canvas) : null;
+  const lines = gsap.utils.toArray('.about-line');
   const ghosts = gsap.utils.toArray('.ball-ghost');
   if (!hero || !rig || !racket) return;
 
   // 장면 시각표
-  const T = { press: 4, swing: 11.2, hit: 14, leave: 15, land: 18.6, land2: 30, land3: 38, rest: 43, end: 47 };
+  const T = {
+    press: 4, swing: 11.2, hit: 14, leave: 15, land: 18.6,
+    s: [31, 50, 69],                       // 데스크톱: 소개 문장 1, 2, 3에 닿는 시각
+    end: 81,
+    land2: 30, land3: 38, rest: 43 };      // 폰: 두 번째·세 번째 튕김, 멈춤
+  const HOP = [0, 9, 9];                   // 그 문장까지 뛰어가는 데 걸리는 시간
+  // 들판: 첫 문장 뒤 아래에서 자라남 → 둘째 문장 자리가 열림 → 열린 자리가 공을 따라 가운데로 옮겨 감
+  const FIELD = { grow: [39, 49], open: [44.5, 51.5], move: [60, 69.5] };
+  const TINT = [28, 39];                   // 배경이 연초록으로 물드는 시각
   const AUTO = { from: 2, to: 21, speed: 13, scroll: 4 };  // 이 구간은 초당 13단위로 저절로 재생. 스크롤은 4단위만 차지
   const VH_PER_UNIT = 6;                   // 스크롤 1단위 = 화면 높이의 6%
   const SCROLL_UNITS = AUTO.from + AUTO.scroll + (T.end - AUTO.to);
@@ -62,9 +74,23 @@
       const y = start.y;
       Object.assign(g, { endSize: size, floor: y, x1: W * 0.56, x2: W * 0.47, x3: start.x + W * 0.03, x4: start.x, hop: H * 0.2 });
     } else {
-      Object.assign(g, { endSize: W >= 1280 ? 56 : 44, floor: H * 0.7, x1: W * 0.64, x2: W * 0.55, x3: W * 0.515, x4: W * 0.5, hop: H * 0.5 });
+      const endSize = W >= 1280 ? 56 : 44;
+      // 정거장: 첫째·둘째는 문장 첫 줄의 왼쪽, 셋째는 가운데 문장 바로 위
+      const spots = lines.map((el, i) => (i < 2
+        ? { x: el.offsetLeft - endSize * 0.95, y: el.offsetTop + parseFloat(getComputedStyle(el).lineHeight) / 2 }
+        : { x: W / 2, y: el.offsetTop - endSize * 0.85 }));
+      // 들판에서 문장이 놓일 빈자리
+      const [, l2, l3] = lines;
+      g.gap2 = { x: l2.offsetLeft + l2.offsetWidth * 0.45, y: l2.offsetTop + l2.offsetHeight * 0.5, rx: l2.offsetWidth * 0.5 + W * 0.13, ry: l2.offsetHeight * 0.5 + H * 0.2 };
+      g.gap3 = { x: W / 2, y: l3.offsetTop + l3.offsetHeight * 0.75, rx: l3.offsetWidth * 0.5 + W * 0.13, ry: l3.offsetHeight * 0.5 + H * 0.22 };
+      tint.style.setProperty('--tx', `${spots[0].x}px`);
+      tint.style.setProperty('--ty', `${spots[0].y}px`);
+      if (field) field.resize(W, H);
+      Object.assign(g, { endSize, spots, floor: H * 0.72, x1: W * 0.64, hop: [0, H * 0.24, H * 0.3] });
     }
   }
+
+  const hopAt = (a, b, k, h) => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) - h * 4 * k * (1 - k) });
 
   // 시각 t에서 공의 자리. t만으로 정해지므로 거꾸로 가도 똑같이 되감김
   function ballAt(t) {
@@ -85,6 +111,19 @@
       const k = part(t, T.leave, T.land);
       return { x: lerp(hit.x, x1, k), y: lerp(hit.y + g.size * 0.16, floor, k) };
     }
+    if (g.spots) {
+      const [s1, s2, s3] = g.spots;
+      if (t < T.s[0]) {                    // 바닥에서 크게 튀어 첫 문장 옆으로
+        const k = part(t, T.land, T.s[0]);
+        return hopAt({ x: x1, y: floor }, s1, k, Math.max(H * 0.22, (floor - s1.y) * 0.55));
+      }
+      for (const [i, a, b] of [[1, s1, s2], [2, s2, s3]]) {
+        if (t >= T.s[i] - HOP[i] && t < T.s[i]) return hopAt(a, b, part(t, T.s[i] - HOP[i], T.s[i]), hop[i]);
+      }
+      const i = t >= T.s[2] ? 2 : t >= T.s[1] ? 1 : 0;
+      const k = part(t, T.s[i], T.s[i] + 2.6);   // 닿은 뒤 작게 한 번 더 튐
+      return hopAt(g.spots[i], g.spots[i], k, g.endSize * 0.45);
+    }
     if (t < T.land2) return arc(T.land, T.land2, x1, x2, hop);
     if (t < T.land3) return arc(T.land2, T.land3, x2, x3, hop * 0.42);
     return arc(T.land3, T.rest, x3, x4, hop * 0.12);
@@ -94,11 +133,14 @@
     const p = ballAt(t);
     const { start, floor, H } = g;
     const size = lerp(g.size, g.endSize, part(t, T.land, T.land2));
+    const touch = g.spots ? T.s : [T.land2, T.land3];
     gsap.set(rig, { x: p.x - start.x, y: p.y - start.y, scale: size / g.size });
 
     // 바닥과 라켓 면에서는 위아래로 납작해지고, 내리꽂힐 때는 진행 방향으로 길어짐
     const flat = 0.13 * pulse(t, T.press - 0.8, 1.2, 1.4) + 0.3 * pulse(t, T.hit + 0.3, 0.4, 0.9)
-      + 0.24 * pulse(t, T.land, 0.2, 1.5) + 0.13 * pulse(t, T.land2, 0.5, 1.8) + 0.06 * pulse(t, T.land3, 0.4, 1.4);
+      + 0.24 * pulse(t, T.land, 0.2, 1.5)
+      + touch.reduce((sum, at, i) => sum + (g.spots || !i ? 0.15 : 0.06) * pulse(t, at, 0.4, 1.6), 0)
+      + (g.spots ? 0.1 * (pulse(t, T.s[1] - HOP[1], 1, 0.8) + pulse(t, T.s[2] - HOP[2], 1, 0.8)) : 0);   // 뛰기 전 움츠림
     const smash = t > T.leave && t < T.land ? Math.sin(Math.PI * part(t, T.leave, T.land)) : 0;
     const dir = (Math.atan2(floor - g.hit.y, g.x1 - g.hit.x) * 180) / Math.PI - 90;
     gsap.set(squash, {
@@ -108,7 +150,7 @@
       y: flat * g.size * 0.5 * (t > T.press + 2 && t < T.leave ? -1 : 1),   // 라켓에서는 위쪽 면에 붙음
     });
     gsap.set(spin, {
-      rotation: (t < T.hit ? 160 * part(t, T.press, T.hit) : lerp(160, -720, ease('sine.out')(part(t, T.leave, T.rest)))) - dir * smash,
+      rotation: (t < T.hit ? 160 * part(t, T.press, T.hit) : lerp(160, -720, ease('sine.out')(part(t, T.leave, g.spots ? T.s[2] : T.rest)))) - dir * smash,
     });
 
     // 스매시 잔상
@@ -119,10 +161,16 @@
       gsap.set(el, { x: q.x, y: q.y, xPercent: -50, yPercent: -50, width: g.size * (0.94 - i * 0.09), opacity: on ? 0.42 - i * 0.07 : 0 });
     });
 
+    // 그림자가 깔릴 바닥: 처음엔 땅, 그다음엔 가까운 문장의 줄
+    let ground = floor;
+    if (g.spots && t > (T.land + T.s[0]) / 2) {
+      ground = g.spots[t > T.s[2] - HOP[2] / 2 ? 2 : t > T.s[1] - HOP[1] / 2 ? 1 : 0].y;
+    }
+
     // 바닥 그림자: 공이 가까울수록 작고 진해짐
-    const near = 1 - gsap.utils.clamp(0, 1, (floor - p.y) / (H * 0.5));
+    const near = 1 - gsap.utils.clamp(0, 1, Math.abs(ground - p.y) / (H * (ground === floor ? 0.5 : 0.12)));
     gsap.set(shadow, {
-      x: p.x, y: floor + size * 0.52, xPercent: -50, yPercent: -50,
+      x: p.x, y: ground + size * 0.52, xPercent: -50, yPercent: -50,
       width: size * lerp(1.9, 1.05, near),
       opacity: t > T.leave ? 0.45 * near * near : 0,
     });
@@ -157,9 +205,30 @@
   }
 
   const clear = () => gsap.set([rig, squash, spin, shadow, racket, face, burst, ...ghosts], { clearProps: 'all' });
+  const root = document.documentElement;
+  const token = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+  const PAPER = token('--paper');
+  const MINT = token('--bg-mint');
+  // 페이지 배경색은 여기서만 정함. tinted: 연초록으로 물든 정도 0~1, 포트폴리오에 가까워지면 다시 흰색으로
+  const mixBg = gsap.utils.interpolate(PAPER, MINT);
+  const portfolio = $('#portfolio');
+  let lastBg = '';
+  const paintBg = (tinted) => {
+    const vh = window.innerHeight;
+    const leaving = 1 - part(portfolio.getBoundingClientRect().top, vh * 0.45, vh * 0.95);
+    const bg = mixBg(tinted * (1 - leaving));
+    if (bg !== lastBg) root.style.setProperty('--bg', lastBg = bg);
+  };
+  const resetBg = () => { root.style.removeProperty('--bg'); lastBg = ''; };
+
   const mm = gsap.matchMedia();
 
   mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+    // 소개 섹션을 고정된 화면 안으로 옮김 (끝나면 제자리로)
+    const home = document.createComment('about');
+    about.before(home);
+    hero.append(about);
+    about.classList.add('is-staged');
     measure(false);
     const clock = { t: 0 };
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
@@ -183,8 +252,42 @@
         T.land + (i / others.length) * 4 + ((i * 29) % 10) / 10);
     });
 
-    // 멈춘 자리에서 다음 길을 알려 주는 점선이 내려감
-    tl.fromTo(trail, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: T.end - T.land3 }, T.land3);
+    // 배경: 첫 문장 자리에서 연초록이 번짐. 다 번지면 페이지 배경도 같은 색으로 바꿔 아래와 이어짐
+    tl.set(tint, { visibility: 'visible' }, TINT[0])
+      .fromTo(tint, { '--tr': 0 }, { '--tr': 185, duration: TINT[1] - TINT[0], ease: 'sine.inOut' }, TINT[0]);
+
+    // 공이 닿는 순간 문장이 나타나고, 다음 문장으로 떠나면 사라짐
+    lines.forEach((el, i) => {
+      const group = i ? el : [$('.about-label'), el];
+      tl.fromTo(group, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 3, ease: 'power2.out' }, T.s[i]);
+      if (i < 2) tl.to(group, { autoAlpha: 0, y: -16, duration: 3.5, ease: 'power1.in' }, i ? FIELD.move[0] - 2 : FIELD.grow[0] - 1.5);
+    });
+    tl.fromTo('#about .hero-actions', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 3, ease: 'power2.out' }, T.s[2] + 4);
+    tl.set({}, {}, T.end);
+
+    // 들판은 스크롤이 멈춰 있어도 바람에 계속 흔들림 (초당 30번 그림)
+    let shown = false;
+    let lastPaint = 0;
+    const paint = (time) => {
+      if (!field) return;
+      const grow = part(now, ...FIELD.grow);
+      const inView = window.scrollY < st.end + window.innerHeight;
+      if (grow <= 0 || !inView) {
+        if (shown) { field.clear(); shown = false; }
+        return;
+      }
+      if (time - lastPaint < 1 / 31) return;
+      lastPaint = time;
+      shown = true;
+      const p = ballAt(now);
+      // 빈자리가 옮겨 가는 동안은 살짝 오므라들었다 다시 열림
+      const k = ease('sine.inOut')(part(now, ...FIELD.move));
+      const gap = { open: ease('sine.inOut')(part(now, ...FIELD.open)) * (1 - 0.4 * Math.sin(Math.PI * k)) };
+      ['x', 'y', 'rx', 'ry'].forEach((key) => { gap[key] = lerp(g.gap2[key], g.gap3[key], k); });
+      field.render({ time, grow, clearings: [gap], ball: { x: p.x, y: p.y, r: g.endSize * 1.5 } });
+    };
+
+    const pageBg = () => paintBg(now >= TINT[1] ? 1 : 0);
 
     let goal = 0;                          // 스크롤이 가리키는 시각
     let now = 0;                           // 화면에 보이는 시각
@@ -229,10 +332,26 @@
       tl.time(now);
     };
     gsap.ticker.add(step);
+    gsap.ticker.add(paint);
+    gsap.ticker.add(pageBg);
     draw(0);
     window.ballScene = { get now() { return now; }, set now(v) { now = goal = v; tl.time(v); }, st };   // 점검용
 
-    return () => { gsap.ticker.remove(step); clear(); };
+    // 내비의 About: 첫 문장이 나온 지점으로 이동 (고정된 화면이라 요소 위치로는 찾을 수 없음)
+    window.sceneAnchors = {
+      '#about': () => st.start + ((st.end - st.start) * (AUTO.from + AUTO.scroll + T.s[0] + 4 - AUTO.to)) / SCROLL_UNITS,
+    };
+
+    return () => {
+      gsap.ticker.remove(step);
+      gsap.ticker.remove(pageBg);
+      resetBg();
+      gsap.ticker.remove(paint);
+      delete window.sceneAnchors;
+      about.classList.remove('is-staged');
+      home.replaceWith(about);
+      clear();
+    };
   });
 
   mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
@@ -247,15 +366,72 @@
       .to(rig, { opacity: 0.85, duration: 6 }, T.rest)
       .to(racket, { opacity: 0.65, duration: 6 }, T.rest);
     tl.timeScale(AUTO.speed);
-    return clear;
+
+    // 배경: 소개로 들어오면서 연초록으로 물듦
+    const pageBg = () => {
+      const vh = window.innerHeight;
+      paintBg(1 - part(about.getBoundingClientRect().top, vh * 0.2, vh * 0.8));
+    };
+    gsap.ticker.add(pageBg);
+
+    // 소개: 문장마다 화면 가운데쯤에서 또렷해지고, 지나가면 사라짐
+    const extra = [() => { gsap.ticker.remove(pageBg); resetBg(); }];
+    lines.forEach((el, i) => {
+      gsap.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 60%', end: 'top 25%', scrub: 0.6 } });
+      if (i < 2) gsap.fromTo(el, { opacity: 1 }, { opacity: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: el, start: 'bottom 62%', end: 'bottom 36%', scrub: 0.6 } });
+    });
+    if (field) {
+      const [, l2, l3] = lines;
+      const actions = $('#about .hero-actions');
+      let clearings = [];
+      const fit = () => {
+        // 둘째 문장부터 아래로 깔고, 문장과 버튼 자리는 비워 둠
+        const w = about.clientWidth;
+        const top = l2.offsetTop - window.innerHeight * 0.06;
+        field.resize(w, about.clientHeight - top);
+        const mid = (el) => el.offsetTop + el.offsetHeight / 2 - top;
+        const link = actions.offsetTop + 60 - top;
+        clearings = [
+          { x: w * 0.56, y: mid(l2), rx: w * 0.62, ry: 150, open: 1 },
+          { x: w / 2, y: (mid(l3) - 60 + link + 60) / 2, rx: w * 0.62, ry: (link - mid(l3)) / 2 + 170, open: 1 },
+        ];
+      };
+      fit();
+      let lastPaint = 0;
+      const paint = (time) => {
+        const r = canvas.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight || time - lastPaint < 1 / 31) return;
+        lastPaint = time;
+        field.render({ time, soft: true, grow: 1.1, clearings });
+      };
+      gsap.ticker.add(paint);
+      ScrollTrigger.addEventListener('refresh', fit);
+      extra.push(() => { gsap.ticker.remove(paint); ScrollTrigger.removeEventListener('refresh', fit); });
+    }
+    return () => { extra.forEach((f) => f()); clear(); };
   });
 
-  // index.html#portfolio처럼 바로 들어온 경우: 고정 구간만큼 길어진 뒤의 위치로 다시 맞춤
-  window.addEventListener('load', () => {
+  // index.html#portfolio처럼 바로 들어온 경우: 고정 구간만큼 길어진 뒤의 위치로 맞춤.
+  // 글꼴·이미지가 늦게 와서 높이가 또 바뀔 수 있으므로, 방문자가 직접 스크롤하기 전까지 몇 번 다시 맞춤
+  let touched = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) =>
+    window.addEventListener(type, () => { touched = true; }, { once: true, passive: true }));
+  const align = () => {
     ScrollTrigger.refresh();
     const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-    if (!target || target === hero) return;
-    if (window.lenis) window.lenis.scrollTo(target, { offset: -24, immediate: true, force: true });
-    else target.scrollIntoView();
+    if (touched || !target || target === hero) return;
+    const staged = window.sceneAnchors?.[location.hash];
+    const top = staged ? staged() : target.getBoundingClientRect().top + window.scrollY - 24;
+    if (window.lenis) {
+      window.lenis.resize();
+      window.lenis.scrollTo(top, { immediate: true, force: true });
+    } else {
+      window.scrollTo(0, top);
+    }
+  };
+  window.addEventListener('load', () => {
+    align();
+    document.fonts?.ready.then(align);
+    setTimeout(align, 600);
   });
 })();

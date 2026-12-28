@@ -13,6 +13,14 @@
   --title: var(--ink);       /* 카세트 제목 색 (예외 없음) */
   --bg-green: #C8D2C6;       /* 회색끼 연초록: --pal-3(#ABB5B3)을 흰색과 섞어 밝게 한 색 */
   --bg: var(--paper);        /* 기본 배경(흰색). ColorShift(Phase 4)가 이 값을 바꿈 */
+  /* 점 그림 하늘: --pal-2를 진하게/밝게 한 색 */
+  --sky-deep: #728CB0;       /* 짙은 하늘 */
+  --sky-pale: #CBD5E2;       /* 구름 가장자리: --pal-2 60% + 흰색 40% */
+  --sky-cloud: #EEF1F5;      /* 구름: --pal-2 20% + 흰색 80% */
+  /* 소개 배경과 데이지 들판: --bg-green을 밝게/살짝 진하게 한 색 */
+  --bg-mint: #E9EDE8;        /* 소개 배경: --bg-green 40% + 흰색 60% */
+  --field-grass: #BCCBB6;    /* 잔디 점 */
+  --field-center: #F0DC98;   /* 꽃술 점 */
   --line: 3px solid var(--ink);
 
   /* --- 투명도만 다른 팔레트 색 (그림자·반투명 면). 새 색이 아니라 위 색의 rgb 값 --- */
