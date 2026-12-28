@@ -7,21 +7,27 @@
   <meta name="description" content="An event study examining whether corporate action, earnings, foreign flow, and market volatility events had a statistically significant effect on excess returns for SK Hynix, Samsung Electronics, and Micron." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- 글꼴 (8.1): Inter 제거 → Archivo(제목), Space Mono(라벨·코드), Pretendard(본문) -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" />
+  <!-- style.css가 tokens.css의 팔레트 변수를 쓰므로 tokens.css를 먼저 불러옴 -->
+  <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
   <header class="navbar">
     <div class="container">
-      <a href="index.html#top" class="logo">Seowon<span>Ham</span></a>
+      <a href="index.html#top" class="logo">Selene<span>Ham</span></a>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-links" id="navLinks">
+        <!-- 내비 4개: 메인 페이지와 같은 구성 (Phase 1 작업 3) -->
         <a href="index.html#about">About</a>
-        <a href="portfolio.html" class="active">Portfolio</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="index.html#portfolio" class="active">Portfolio</a>
+        <a href="https://github.com/HamSeowon" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </div>
   </header>
@@ -344,14 +350,15 @@ python3 src/build_db.py
 
   <footer class="site-footer">
     <div class="container">
+      <!-- 푸터 링크: placeholder를 실제 연락처로 교체 (4.1-5) -->
       <div class="footer-links">
-        <a href="https://linkedin.com/in/your-name" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
         </a>
-        <a href="https://github.com/your-name" target="_blank" rel="noopener" aria-label="GitHub">
+        <a href="https://github.com/HamSeowon" target="_blank" rel="noopener" aria-label="GitHub">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.3 3.3 0 0 0-1-2.6c3 0 6-2 6-5.5 0-1.3-.5-2.4-1.3-3.3.1-.4.6-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.2 3.2 5.1 3.5 5.1 3.5c-.7 1.7-.2 2.8-.1 3.2A5.4 5.4 0 0 0 3.7 10c0 3.5 3 5.5 6 5.5-.4.3-.7.9-.9 1.7-.8.4-2.9 1-4.2-1.2"/></svg>
         </a>
-        <a href="mailto:you@example.com" aria-label="Email">
+        <a href="mailto:hamseowon040227@gmail.com" aria-label="Email">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
         </a>
       </div>

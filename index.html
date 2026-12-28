@@ -7,60 +7,114 @@
   <meta name="description" content="Selene Ham's personal introduction and portfolio website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <!-- 글꼴 (8.1): Archivo(제목), Space Mono(캡션). 히어로 이름은 이미지. Inter는 제거 -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- 본문 글꼴: Pretendard (영문·한글) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" />
+  <!-- 순서 중요: 토큰(변수) → 기존 스타일 → 장면 스타일 -->
+  <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/scenes.css" />
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container">
-      <a href="#top" class="logo">Selene<span>Ham</span></a>
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#about" class="active">About</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
   <main>
-    <!-- ===== Hero / About ===== -->
-    <section class="hero" id="about">
-      <div class="container">
-        <div class="hero-text reveal">
-          <p class="eyebrow">Hello, I'm</p>
-          <h1 class="hero-name">Selene <span class="highlight">Ham</span></h1>
-          <p class="hero-role">Student &middot; Preparing for Co-op</p>
-          <p class="hero-bio">
-            Hello! I am a third year student at Western University, majoring in Data Science with a minor in Applied Financial Modeling.
-            As a fun fact, I first started coding when I was 12 because I LOVED playing Minecraft. So my first programming language was Java.
-            You can check out the plugins I created back then on my GitHub page.
-          </p>
-          <div class="hero-actions">
-            <a href="portfolio.html" class="btn btn-primary">View Portfolio</a>
-            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+    <!-- ===== 하늘 히어로 (Phase 1) ===== -->
+    <section class="sky-hero" id="top" aria-label="Introduction">
+      <!-- 히어로 위에 얹는 가운데 정렬 링크 4개 (상자·로고 없음) -->
+      <header class="hero-nav">
+        <nav aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="https://github.com/HamSeowon" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </header>
+
+      <!-- 점 그림 하늘과 오른쪽 아래 별 무리 (장식). 그림은 js/sky.js -->
+      <div class="sky" aria-hidden="true"><canvas id="skyDots"></canvas></div>
+
+      <!-- 양옆을 떠다니는 오브젝트. 라켓·테니스공은 tools/render_tennis.py, 나머지는 tools/cut_floaters.py로 생성.
+           --x: 옆에서 거리(vw), --y: 위에서 거리 (from-bottom은 아래에서), --w: 폭(vw), --r: 기울기 / --mx, --my, --mw: 폰에서의 값
+           #tennisBall은 다음 단계에서 스크롤 가이드 공이 됨 (docs/BALL_GUIDE_PLAN.md) -->
+      <!-- data-rest="가로 가운데(%) 바닥(%) 기울기(도) 내림(기울이면 뜨는 만큼, 그림 높이의 비율)": 첫 문장 화면에서 바닥에 놓여 있을 자리. 없는 것은 화면 밖으로 떨어짐 -->
+      <!-- 첫 문장에서 번지는 연초록 배경 -->
+      <div id="tint" aria-hidden="true"></div>
+
+      <div class="hero-objects" aria-hidden="true">
+        <div id="ballShadow"></div>
+        <div class="ball-ghost"></div><div class="ball-ghost"></div><div class="ball-ghost"></div><div class="ball-ghost"></div><div class="ball-ghost"></div>
+        <img class="floater" src="assets/hero/float-blob-left.webp" width="725" height="905" alt="" style="left: var(--side); --x: -2.5; --y: 52%; --w: 17; --r: 0deg; --dur: 11s; --delay: -3s; --dx: 0px; --mx: -6; --my: 72%; --mw: 38;" />
+        <img class="floater" src="assets/hero/float-blob-right.webp" width="619" height="571" alt="" style="right: var(--side); --x: -2.5; --y: 33%; --w: 16; --r: 0deg; --dur: 12s; --delay: -7s; --dx: 0px; --mx: -6; --my: 23%; --mw: 28;" />
+        <img class="floater" src="assets/hero/float-ring.webp" width="1155" height="1485" alt="" style="left: var(--side); --x: 2; --y: 7%; --w: 11.5; --r: -14deg; --dur: 10s; --delay: -2s; --dx: 8px; --mx: 3; --my: 9%; --mw: 25;" />
+        <img class="floater" src="assets/hero/float-ring.webp" width="1155" height="1485" data-rest="90 95 68 0.07" alt="" style="right: var(--side); --x: 3; --y: 49%; --w: 11; --r: 22deg; --dur: 11s; --delay: -6s; --dx: -8px; --mx: 5; --my: 67%; --mw: 22;" />
+        <img class="floater" src="assets/hero/float-star-blue.webp" width="645" height="635" alt="" style="left: var(--side); --x: 9.5; --y: 20%; --w: 11; --r: -8deg; --dur: 8s; --delay: -1s; --dx: 10px; --mx: 20; --my: 19%; --mw: 25;" />
+        <img class="floater" src="assets/hero/float-star-clear.webp" width="739" height="713" data-rest="8 97 -34 -0.073" alt="" style="left: var(--side); --x: 8.5; --y: 66%; --w: 12; --r: -16deg; --dur: 9.5s; --delay: -5s; --dx: 8px; --mx: 18; --my: 79%; --mw: 27;" />
+        <img class="floater" src="assets/hero/float-star-blue.webp" width="645" height="635" data-rest="78 97 34 -0.03" alt="" style="right: var(--side); --x: 10; --y: 66%; --w: 13; --r: 18deg; --dur: 8.5s; --delay: -3s; --dx: -8px; --mx: 16; --my: 76%; --mw: 29;" />
+        <img class="floater" src="assets/hero/float-star-yellow.webp" width="842" height="802" data-rest="17.5 94 16 -0.063" alt="" style="left: var(--side); --x: 2.5; --y: 41%; --w: 7; --r: -18deg; --dur: 7s; --delay: -2s; --dx: 6px; --mx: 6; --my: 28%; --mw: 14;" />
+        <img class="floater" src="assets/hero/float-star-yellow.webp" width="842" height="802" data-rest="68.5 94 -20 -0.073" alt="" style="right: var(--side); --x: 4; --y: 82%; --w: 8; --r: -12deg; --dur: 8s; --delay: -1s; --dx: -8px; --mx: 4; --my: 89%; --mw: 16;" />
+        <!-- 라켓: 위치·휘두름(#racket) > 떠다님 > 면의 기울기 -->
+        <div id="racket" class="floater" style="right: var(--side); --x: -1.5; --y: -2%; --w: 18; --r: 0deg; --dur: 10s; --delay: -3s; --dx: -5px; --mx: -3; --my: 7%; --mw: 33;">
+          <div class="drift">
+            <img id="racketFace" src="assets/hero/float-racket.webp" width="747" height="890" alt="" />
           </div>
         </div>
-        <div class="hero-portrait reveal">
-          <div class="portrait-shape">
-            <span class="portrait-placeholder">SH</span>
-            <!-- <img src="assets/profile.jpg" alt="Seowon Ham" /> -->
+        <!-- 라켓에 맞는 순간의 빛살 -->
+        <svg id="hitBurst" viewBox="0 0 200 200"><path d="M146 106L191 113" /><path d="M141 132L158 146" /><path d="M117 143L134 185" /><path d="M93 151L90 173" /><path d="M72 136L43 172" /><path d="M52 119L31 128" /><path d="M54 94L9 87" /><path d="M59 68L42 54" /><path d="M83 57L66 15" /><path d="M107 49L110 27" /><path d="M128 64L157 28" /><path d="M148 81L169 72" /></svg>
+        <!-- 테니스공: 위치(#tennisBall) > 떠다님 > 눌림 > 회전하는 색 + 고정된 빛. 움직임은 js/ball.js -->
+        <div id="tennisBall" class="floater from-bottom" style="left: var(--side); --x: 17; --y: 11%; --w: 6; --r: 0deg; --dur: 7s; --delay: -2s; --dx: 8px; --mx: 39; --my: 5%; --mw: 13;">
+          <div class="drift">
+            <div id="ballSquash">
+              <img id="ballSpin" src="assets/hero/float-tennis-ball.webp" width="400" height="400" alt="" />
+              <img class="ball-light" src="assets/hero/float-tennis-ball-light.webp" width="400" height="400" alt="" />
+            </div>
           </div>
         </div>
+        <img class="floater" src="assets/hero/float-ball.webp" width="205" height="213" data-rest="23.5 97 -60 0.0" alt="" style="left: var(--side); --x: 16.5; --y: 55%; --w: 3.6; --r: 0deg; --dur: 7s; --delay: -3s; --dx: 8px; --mx: 42; --my: 70%; --mw: 7;" />
+        <img class="floater" src="assets/hero/float-ball.webp" width="205" height="213" data-rest="62 97 80 0.033" alt="" style="right: var(--side); --x: 21.5; --y: 11%; --w: 3.2; --r: 0deg; --dur: 7.5s; --delay: -6s; --dx: -8px; --mx: 43; --my: 11%; --mw: 7;" />
+        <img class="floater wide-only" src="assets/hero/float-ball.webp" width="205" height="213" alt="" style="right: var(--side); --x: 18.5; --y: 87%; --w: 4.4; --r: 0deg; --dur: 8s; --delay: -2s; --dx: -6px;" />
+        <img class="floater" src="assets/hero/float-bubble-1.webp" width="303" height="303" alt="" style="left: var(--side); --x: 17; --y: 8%; --w: 5.5; --r: 0deg; --dur: 9s; --delay: -6s; --dx: 12px; --mx: 48; --my: 26%; --mw: 10;" />
+        <img class="floater" src="assets/hero/float-bubble-2.webp" width="281" height="281" alt="" style="left: var(--side); --x: 1.2; --y: 31%; --w: 4.2; --r: 0deg; --dur: 8s; --delay: -2s; --dx: 10px; --mx: 4; --my: 21%; --mw: 9;" />
+        <img class="floater wide-only" src="assets/hero/float-bubble-3.webp" width="209" height="209" alt="" style="left: var(--side); --x: 13.5; --y: 45%; --w: 3; --r: 0deg; --dur: 7s; --delay: -5s; --dx: -8px;" />
+        <img class="floater wide-only" src="assets/hero/float-bubble-1.webp" width="303" height="303" alt="" style="left: var(--side); --x: 3; --y: 89%; --w: 4; --r: 30deg; --dur: 8.5s; --delay: -1s; --dx: 10px;" />
+        <img class="floater" src="assets/hero/float-bubble-2.webp" width="281" height="281" alt="" style="right: var(--side); --x: 1.2; --y: 72%; --w: 5.5; --r: 0deg; --dur: 9s; --delay: -4s; --dx: -10px; --mx: 40; --my: 74%; --mw: 9;" />
+        <img class="floater wide-only" src="assets/hero/float-bubble-3.webp" width="209" height="209" alt="" style="right: var(--side); --x: 17.5; --y: 51%; --w: 3.6; --r: 0deg; --dur: 7.5s; --delay: -3s; --dx: 8px;" />
+        <img class="floater" src="assets/hero/float-bubble-3.webp" width="209" height="209" alt="" style="right: var(--side); --x: 21.5; --y: 74%; --w: 2.6; --r: 0deg; --dur: 6.5s; --delay: -2s; --dx: 8px; --mx: 12; --my: 72%; --mw: 6;" />
+      </div>
+
+      <div class="container sky-hero-inner">
+        <!-- 히어로 타이틀: 투명한 비눗방울 글자 이미지 두 줄 (tools/render_bubble_title.py로 생성). 화면 낭독기는 "Selene Ham"으로 읽음 -->
+        <h1 class="hero-title">
+          <img class="title-selene" src="assets/hero/title-selene.webp" width="1834" height="429" alt="Selene" fetchpriority="high" />
+          <img class="title-ham" src="assets/hero/title-ham.webp" width="1179" height="428" alt="Ham" fetchpriority="high" />
+        </h1>
+        <!-- 태그라인: 사용자 확정 문구 (2026-12-28) -->
+        <p class="hero-tagline">DATA SCIENCE + APPLIED FINANCIAL MODELLING STUDENT</p>
       </div>
     </section>
 
-    <!-- ===== KPI summary ===== -->
-    <section class="bare" id="kpi">
-      <div class="container">
-        <div class="kpi-row reveal">
+    <!-- ===== 소개 ===== -->
+    <!-- 데스크톱·태블릿에서는 js/ball.js가 이 섹션을 히어로 안으로 옮겨, 공이 닿을 때 한 줄씩 보여 줌.
+         폰·움직임 줄이기·JS 없음에서는 이 자리에 그대로 보임 -->
+    <section id="about">
+      <canvas id="daisyField" aria-hidden="true"></canvas>
+      <!-- 문장(.about-step)마다 화면 하나 -->
+      <div class="about-step">
+        <h2 class="about-label">About</h2>
+        <!-- 부전공 표기: Modelling (사용자 답변, 4.1-2) -->
+        <p class="about-line">Hello! I am a third year student at Western University, majoring in Data Science with a minor in Applied Financial Modelling.</p>
+      </div>
+      <div class="about-step">
+        <p class="about-line">As a fun fact, I first started coding when I was 12 because I LOVED playing Minecraft.</p>
+        <!-- 요약 카드 -->
+        <div class="facts">
           <div class="kpi-card">
             <p class="kpi-label">Currently</p>
             <p class="kpi-value">3rd Year</p>
-            <p class="kpi-sub">Honors Data Science</p>
+            <!-- 학위 표기 수정: Honours 아님, 부전공 추가 (4.1-2) -->
+            <p class="kpi-sub">Data Science Major</p>
+            <p class="kpi-sub">Minor in Applied Financial Modelling</p>
           </div>
           <div class="kpi-card">
             <p class="kpi-label">University</p>
@@ -70,90 +124,103 @@
           <div class="kpi-card">
             <p class="kpi-label">Core Skills</p>
             <p class="kpi-value">6 Tools</p>
-            <p class="kpi-sub">Python &middot; SQL &middot; Tableau + 3</p>
+            <p class="kpi-sub">Python&nbsp;&middot; SQL&nbsp;&middot; Tableau&nbsp;+&nbsp;3</p>
           </div>
           <div class="kpi-card">
             <p class="kpi-label">Status</p>
-            <p class="kpi-value">Open to Co-op</p>
-            <p class="kpi-sub">Available Fall 2026</p>
+            <!-- 지원 시기 수정: 2027년 5월 시작 인턴십 (4.1-3) -->
+            <p class="kpi-value">Open to Internships</p>
+            <p class="kpi-sub">Available May 2027</p>
           </div>
+        </div>
+      </div>
+      <div class="about-step">
+        <p class="about-line">So my first programming language was Java. You can check out the plugins I created back then on my GitHub page.</p>
+        <!-- 도구 목록 -->
+        <div class="toolbox">
+          <p class="kpi-label">Toolbox</p>
+          <h3>Core Skills</h3>
+          <p class="toolbox-sub">Tools and languages I use for data analysis, modeling, and visualization.</p>
+          <div class="about-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">Jupyter Notebook</span>
+            <span class="tag">R</span>
+            <span class="tag">Excel</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== Skills ===== -->
-    <section id="skills">
-      <div class="container">
-        <p class="eyebrow reveal">Toolbox</p>
-        <h2 class="section-title reveal">Core Skills</h2>
-        <p class="section-sub reveal">Tools and languages I use for data analysis, modeling, and visualization.</p>
-        <div class="about-tags reveal">
-          <span class="tag">Python</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Tableau</span>
-          <span class="tag">Jupyter Notebook</span>
-          <span class="tag">R</span>
-          <span class="tag">Excel</span>
-        </div>
+    <!-- ===== Portfolio: 카세트 갤러리 ===== -->
+    <!-- 카세트는 js/data/projects.js의 목록으로 js/carousel.js가 만듦. 데스크톱에서는 js/ball.js가 고정 화면 안으로 옮김 -->
+    <section class="bare" id="portfolio">
+      <h2 class="about-label">Portfolio</h2>
+      <div class="tape-deck" role="region" aria-roledescription="carousel" aria-label="Projects">
+        <div class="tape-view"><div class="tape-ring"></div></div>
+        <button type="button" class="tape-arrow tape-prev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" class="tape-arrow tape-next" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+        <div class="reel-ball" aria-hidden="true"><img src="assets/hero/float-tennis-ball.webp" width="400" height="400" alt="" /><img class="ball-light" src="assets/hero/float-tennis-ball-light.webp" width="400" height="400" alt="" /></div>
+        <div class="tape-caption" aria-live="polite"></div>
       </div>
+      <noscript><p><a href="semiconductor-event-study.html">Semiconductor Event Study</a></p></noscript>
     </section>
 
     <!-- ===== Contact ===== -->
+    <!-- 데스크톱에서는 js/ball.js가 고정 화면 안으로 옮김: 공이 릴에서 나와 이 문장 옆에 앉고 들판이 다시 자람 -->
     <section id="contact">
-      <div class="container">
-        <p class="eyebrow reveal">Get in touch</p>
-        <h2 class="section-title reveal">Contact Me</h2>
-        <p class="section-sub reveal">Feel free to reach out if you have questions, opportunities, or just want to say hi😀</p>
-
-        <div class="contact-wrap">
-          <div class="contact-info reveal">
-            <h3>Contact Info</h3>
-            <p>The fastest ways to reach me.</p>
-            <div class="contact-detail">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
-              <span>hamseowon040227@gmail.com</span>
-            </div>
-            <div class="contact-detail">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              <span>www.linkedin.com/in/seowon-ham-b51387398</span>
-            </div>
-            <div class="contact-detail">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.3 3.3 0 0 0-1-2.6c3 0 6-2 6-5.5 0-1.3-.5-2.4-1.3-3.3.1-.4.6-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.2 3.2 5.1 3.5 5.1 3.5c-.7 1.7-.2 2.8-.1 3.2A5.4 5.4 0 0 0 3.7 10c0 3.5 3 5.5 6 5.5-.4.3-.7.9-.9 1.7-.8.4-2.9 1-4.2-1.2"/></svg>
-              <span>https://github.com/HamSeowon</span>
-            </div>
-          </div>
-
-          <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your Name" required />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com" required />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Leave your message here." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Send Message</button>
-            <p class="form-status" id="formStatus"></p>
-          </form>
-        </div>
+      <canvas id="contactField" aria-hidden="true"></canvas>
+      <div class="contact-say">
+        <div class="contact-ball" aria-hidden="true"><img src="assets/hero/float-tennis-ball.webp" width="400" height="400" alt="" /><img src="assets/hero/float-tennis-ball-light.webp" width="400" height="400" alt="" /></div>
+        <h2 class="about-label">Contact Me</h2>
+        <p class="about-line">Feel free to reach out if you have questions, opportunities, or just want to say hi😀</p>
+        <!-- LinkedIn 주소를 사용자 답변 주소로 통일 (4.1-5) -->
+        <dl class="contact-links">
+          <div><dt>Email</dt><dd><a href="mailto:hamseowon040227@gmail.com">hamseowon040227@gmail.com</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener">linkedin.com/in/seowon-ham</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/HamSeowon" target="_blank" rel="noopener">github.com/HamSeowon</a></dd></div>
+        </dl>
       </div>
+
+      <!-- 카세트와 같은 띠·라벨 모양의 편지지. Formspree 폼 ID: xqpbnzww (4.1-4) -->
+      <form class="letter" id="contactForm" action="https://formspree.io/f/xqpbnzww" method="POST">
+        <div class="letter-spine" aria-hidden="true">Message</div>
+        <div class="letter-body">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Leave your message here." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </div>
+      </form>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
+      <!-- 푸터 링크: placeholder를 실제 연락처로 교체 (4.1-5) -->
       <div class="footer-links">
-        <a href="https://linkedin.com/in/your-name" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
         </a>
-        <a href="https://github.com/your-name" target="_blank" rel="noopener" aria-label="GitHub">
+        <a href="https://github.com/HamSeowon" target="_blank" rel="noopener" aria-label="GitHub">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.3 3.3 0 0 0-1-2.6c3 0 6-2 6-5.5 0-1.3-.5-2.4-1.3-3.3.1-.4.6-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.2 3.2 5.1 3.5 5.1 3.5c-.7 1.7-.2 2.8-.1 3.2A5.4 5.4 0 0 0 3.7 10c0 3.5 3 5.5 6 5.5-.4.3-.7.9-.9 1.7-.8.4-2.9 1-4.2-1.2"/></svg>
         </a>
-        <a href="mailto:you@example.com" aria-label="Email">
+        <a href="mailto:hamseowon040227@gmail.com" aria-label="Email">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
         </a>
       </div>
@@ -161,6 +228,19 @@
     </div>
   </footer>
 
+  <!-- 애니메이션 라이브러리 (9.1). 계획서의 gsap@3, lenis@1을 정확한 버전으로 고정:
+       라이브러리가 업데이트돼도 화면 움직임이 갑자기 바뀌지 않게 하기 위해 -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/data/clouds.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/data/daisies.js"></script>
+  <script src="js/field.js"></script>
+  <script src="js/data/projects.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/ball.js"></script>
 </body>
 </html>
