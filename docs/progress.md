@@ -112,6 +112,16 @@
 - 첫 화면의 오브젝트 7개(별 4, 고리 1, 작은 공 2)가 떨어져 바닥에 작게 튀며 내려앉고, 둘째 문장으로 넘어갈 때 아래로 내려가며 사라짐. 자리는 `index.html`의 `data-rest`
 - 폰은 첫 문장 아래에 같은 오브젝트를 떨어뜨리고, 지나가면 사라짐
 
+### 스크롤 안내, 소개 화면 정리 (2026-12-29)
+
+- 첫 화면 아래에 `SCROLL DOWN` 안내(`.scroll-cue`). 누르면 소개로 이동하고, 스크롤을 시작하면 사라짐
+- 첫째 화면: 이름·전공·졸업 연도 소개와 학교 활동 한 줄. 둘째: 요약 카드와 fun fact를 빼고 진행 중·끝낸 프로젝트, 수업, 인턴십 목록(`.now-list`). 셋째: Core Skills를 둘째 화면과 같은 목록(4묶음)으로, View Portfolio 버튼만
+- 학교 활동과 수강 과목은 사용자 답변으로 채움
+- 카세트 순서: 반도체, 신용위험 분석, 신용위험 모니터링, 주문 자동화, 집값, 고객 이탈, minecraft. 앞의 6개는 제목·설명·페이지·GitHub 연결, 진행 중 2개는 `stage: 'wip'`
+- Safari에서 돌아가는 릴이 사라지고 카세트가 밀려 보이던 문제 수정 (`css/scenes.css`의 `--spin`, `perspective`)
+- 새 사례 페이지 5개: `automated-credit-risk-monitoring.html`, `customer-churn-prediction.html`(진행 중), `credit-risk-analysis.html`, `order-automation.html`, `house-price-prediction.html` (숫자는 각 GitHub 저장소의 README·노트북·기획서에서 가져옴)
+- 반도체 프로젝트 GitHub 링크가 404여서 `semiconductor-event-study`로 수정
+
 ## 남은 작업
 - [ ] `docs/BALL_GUIDE_PLAN.md` 구현 (소개 문장 4~6은 사용자 작성 필요)
 - [ ] Tableau 대시보드 401 문제 확인 (사용자: Tableau Public 공유 설정)

@@ -90,9 +90,9 @@
       Object.assign(g, { endSize: size, floor: y, x1: W * 0.56, x2: W * 0.47, x3: start.x + W * 0.03, x4: start.x, hop: H * 0.2 });
     } else {
       const endSize = W >= 1280 ? 56 : 44;
-      // 정거장: 첫째·둘째는 문장 첫 줄의 왼쪽, 셋째는 가운데 문장 바로 위
+      // 정거장: 문장 첫 줄의 왼쪽
       const beside = (box, el) => ({ x: box.offsetLeft + el.offsetLeft - endSize * 0.95, y: box.offsetTop + el.offsetTop + parseFloat(getComputedStyle(el).lineHeight) / 2 });
-      const spots = steps.map((box, i) => (i < 2 ? beside(box, lines[i]) : { x: W / 2, y: box.offsetTop - endSize * 0.68 }));
+      const spots = steps.map((box, i) => beside(box, lines[i]));
       const reel = deck.reel(hero);
       // .contact-say는 #contact(화면 전체) 바로 안에 있어 offset이 곧 화면 좌표
       spots.push(reel, beside($('.contact-say'), $('#contact .about-line')));
@@ -276,6 +276,7 @@
     tl.fromTo('.sky', { scale: 1, borderRadius: 0 }, { scale: 0.6, borderRadius: 48, duration: 13, ease: 'sine.inOut' }, T.land)
       .to('.sky', { autoAlpha: 0, duration: 7 }, 22.5)
       .to('.hero-nav', { autoAlpha: 0, duration: 4 }, T.land)
+      .fromTo('.scroll-cue', { autoAlpha: 1 }, { autoAlpha: 0, duration: 2 }, 1)   // 스크롤을 시작하면 바로 사라짐
       .fromTo('.sky-hero-inner', { y: 0 }, { y: () => -window.innerHeight * 0.45, duration: 11, ease: 'power1.in' }, T.land)
       .to('.sky-hero-inner', { autoAlpha: 0, duration: 7 }, 20.5)
       .to(racket, { x: () => g.swing.x + g.W * 0.4, duration: 5, ease: 'power2.in' }, 21);
@@ -326,9 +327,8 @@
     // 문장 아래 카드와 도구는 공이 닿은 뒤 하나씩
     const follow = (els, at, each) => gsap.utils.toArray(els).forEach((el, i) =>
       tl.fromTo(el, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 2.4, ease: 'power2.out' }, at + i * each));
-    follow('.facts .kpi-card', T.s[1] + 1, 0.6);
-    follow('.toolbox > :not(.about-tags)', T.s[2] + 1, 0.3);
-    follow('.toolbox .tag', T.s[2] + 2, 0.35);
+    follow('.about-more', T.s[0] + 1, 0);
+    [1, 2].forEach((i) => follow(steps[i].querySelectorAll('.now-list > div'), T.s[i] + 1, 0.6));
     follow('#about .hero-actions', T.s[2] + 4, 0);
     // 셋째 문장이 물러나고, 연초록이 흰색으로 옅어지고, 카세트가 떠오름
     // (이때부터 배경은 페이지 배경색 하나로 바뀌므로 번진 물감 층은 끔)
@@ -479,7 +479,7 @@
     const extra = [() => { gsap.ticker.remove(pageBg); resetBg(); }];
     lines.forEach((el, i) => {
       gsap.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 60%', end: 'top 25%', scrub: 0.6 } });
-      if (i < 2) gsap.fromTo(el, { opacity: 1 }, { opacity: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: el, start: 'bottom 62%', end: 'bottom 36%', scrub: 0.6 } });
+      if (i < 2) gsap.fromTo(el, { opacity: 1 }, { opacity: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: steps[i].lastElementChild, start: 'bottom 62%', end: 'bottom 36%', scrub: 0.6 } });
     });
     // 첫 화면의 오브젝트 몇 개가 첫 문장 아래로 떨어져 놓였다가, 둘째 문장으로 가면 사라짐
     const fallen = document.createElement('div');

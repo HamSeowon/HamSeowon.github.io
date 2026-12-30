@@ -79,6 +79,29 @@ section.sky-hero {
 /* ---------- 태그라인 ---------- */
 .hero-tagline { position: relative; top: 10px; margin-top: clamp(44px, 6.5vw, 100px); }
 
+/* ---------- 스크롤 안내 ---------- */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 3;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--paper);
+}
+.scroll-cue svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: cue 1.1s var(--ease-float) infinite alternate; }
+.scroll-cue:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+@keyframes cue { to { transform: translateY(8px); } }
+
 /* 상단 링크와 태그라인: 같은 글꼴·크기·흰색 (사용자 선택) */
 .hero-nav a,
 .hero-tagline {
@@ -216,6 +239,7 @@ section.sky-hero {
 @media (max-width: 767px) {
   .hero-title { --title-w: 94vw; }        /* 폰: SELENE이 화면 폭을 거의 채움 */
   .hero-nav a { padding-inline: 10px; }
+  .scroll-cue { bottom: calc(5% + 13vw + 14px); }   /* 가운데 아래에 놓인 공 위로 */
   /* 폰은 양옆 자리가 없어서 타이틀 위아래에 모음 */
   .floater {
     --side: calc(var(--mx) * 1vw);
@@ -229,7 +253,8 @@ section.sky-hero {
 /* 움직임 줄이기 설정: 떠다니는 움직임 끄기 (그림은 그대로 보임) */
 @media (prefers-reduced-motion: reduce) {
   .floater,
-  .drift { animation: none; }
+  .drift,
+  .scroll-cue svg { animation: none; }
 }
 
 /* ---------- 소개 문장 ---------- */
@@ -244,6 +269,7 @@ section.sky-hero {
 }
 .about-line {
   max-width: 27em;
+  font-family: var(--font-body);
   margin-bottom: 1.1em;
   font-weight: 500;
   font-size: clamp(1.1rem, 1.7vw, 1.6rem);
@@ -273,27 +299,24 @@ section#about.is-staged {
 .is-staged .about-step .about-line { margin: 0; }
 .is-staged .about-step:nth-of-type(1) { left: 14vw; width: min(560px, 46vw); }
 .is-staged .about-step:nth-of-type(2) { right: 9vw; width: min(500px, 47vw); }
-.is-staged .about-step:nth-of-type(3) { left: 0; right: 0; margin-inline: auto; width: min(660px, 72vw); text-align: center; translate: 0 16px; }
-.is-staged .about-step:nth-of-type(3) .about-line { margin-inline: auto; max-width: 25em; }
-.is-staged .hero-actions { justify-content: center; }
+.is-staged .about-step:nth-of-type(3) { left: 0; right: 0; margin-inline: auto; width: min(500px, 60vw); }
 
-/* 요약 카드 (둘째 문장 아래) */
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: clamp(20px, 3.4vh, 32px); }
-.facts .kpi-card {
-  padding: clamp(14px, 2.2vh, 20px) 14px;
-  border-color: var(--pal-1);          /* 카세트 케이스와 같은 테두리 */
-  border-radius: var(--radius-md);
-}
-.facts .kpi-label,
-.toolbox .kpi-label { margin-bottom: 4px; font-size: 0.75rem; }
-.facts .kpi-value { margin-bottom: 4px; font-size: 1.15rem; line-height: 1.35; }
-.facts .kpi-sub { line-height: 1.45; text-wrap: balance; }
+.nowrap { white-space: nowrap; }
+/* 첫 문장 아래: 학교 활동 */
+.about-more { max-width: 32em; margin-top: 1.1em; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.6; color: var(--pal-4); text-wrap: pretty; }
 
-/* 도구 목록 (셋째 문장 아래) */
-.toolbox { margin-top: clamp(24px, 4.4vh, 44px); }
-.toolbox h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.2; }
-.toolbox-sub { margin-top: 6px; font-size: 0.95rem; color: var(--pal-4); text-wrap: balance; }
-.toolbox .about-tags { justify-content: center; gap: 8px; margin-top: 18px; }
+/* 하고 있는 일 (둘째 화면): 연락처 목록과 같은 얇은 줄 */
+.now-list { margin-top: clamp(20px, 3.4vh, 32px); }
+.now-list > div { display: flex; align-items: baseline; gap: 16px; padding: clamp(10px, 1.7vh, 16px) 0; border-top: 1px solid rgba(var(--pal-4-rgb), 0.3); }
+.now-list > div:last-child { border-bottom: 1px solid rgba(var(--pal-4-rgb), 0.3); }
+.now-list dt { flex: none; width: 8.6em; font: 400 0.75rem / 1.5 var(--font-mono); text-transform: uppercase; color: var(--pal-4); }
+.now-list dd { min-width: 0; margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.7; color: var(--ink); }
+.now-list ul { margin: 0; padding: 0; list-style: none; }
+.now-list small { display: block; font-size: 0.85rem; font-weight: 500; line-height: 1.4; color: var(--pal-4); }
+/* 과목은 가운뎃점으로 이어 짧게 */
+.now-list .inline li { display: inline; }
+.now-list .inline li:not(:last-child)::after { content: " \00b7 "; color: var(--pal-4); }
+
 .about-step .hero-actions { margin-top: clamp(22px, 3.6vh, 36px); }
 
 /* 폰: 문장마다 화면 하나 가까이 차지하고, 셋째 문장 둘레에 들판 */
@@ -302,8 +325,7 @@ section#about.is-staged {
   #about .about-step { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 72svh; }
   #about .about-line { margin: 0; }
   #about .about-step:nth-of-type(2) { padding-block: 12svh; }
-  #about .about-step:nth-of-type(3) { padding: 8svh 0 34svh; text-align: center; }
-  #about .hero-actions { padding: 0 12%; }
+  #about .about-step:nth-of-type(3) { padding: 8svh 0 34svh; }
   #about .btn { justify-content: center; }
   #daisyField { display: block; position: absolute; left: 0; bottom: 0; }
 }
@@ -347,6 +369,9 @@ section#portfolio.is-staged {
   margin-inline: auto;
   padding-block: calc(24 * var(--u)) calc(44 * var(--u));
   overflow: clip;                       /* 옆 카세트 때문에 가로 스크롤이 생기지 않게 */
+  /* 원근은 원통의 부모에 둠 (Safari). 보는 점은 카세트 한가운데 */
+  perspective: 1800px;
+  perspective-origin: 50% calc(24 * var(--u) + var(--tw) * 0.75);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -359,7 +384,7 @@ section#portfolio.is-staged {
   height: calc(var(--tw) * 1.5);
   transform-style: preserve-3d;
   /* 가운데 카세트의 앞면이 화면 높이(z = 0)에 오도록 원통을 뒤로 밀고 돌림 */
-  transform: perspective(1800px) translateZ(calc(var(--r) * -1)) rotateY(var(--turn, 0deg));
+  transform: translateZ(calc(var(--r) * -1)) rotateY(var(--turn, 0deg));
   transition: transform var(--dur-carousel) var(--ease-soft);
 }
 .tape {
@@ -430,8 +455,11 @@ section#portfolio.is-staged {
 .reel .pack { fill: var(--pal-4); }
 .reel .hub { fill: var(--paper); stroke: var(--pal-5); }
 .reel .tooth { fill: var(--pal-4); }
-@keyframes reel { to { transform: rotate(-360deg); } }
-.is-playing .tape.is-current .reel svg { animation: reel 3.2s linear infinite; }
+/* Safari는 3D 카세트 안에서 transform 애니메이션을 하는 그림을 지워 버림 → 각도 변수만 바꿔 그림 안쪽(.wheel)을 돌림 */
+@property --spin { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@keyframes reel { to { --spin: -360deg; } }
+.reel .wheel { transform: rotate(var(--spin)); }
+.is-playing .tape.is-current .reel { animation: reel 3.2s linear infinite; }
 .tape-title {
   flex: 1;
   min-height: 0;

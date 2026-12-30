@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Churn Prediction — Seowon Ham</title>
+  <meta name="description" content="Predicting which telecom customers are likely to leave, using the IBM Telco dataset." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- 글꼴 (8.1): Inter 제거 → Archivo(제목), Space Mono(라벨·코드), Pretendard(본문) -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" />
+  <!-- style.css가 tokens.css의 팔레트 변수를 쓰므로 tokens.css를 먼저 불러옴 -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html#top" class="logo">Selene<span>Ham</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <!-- 내비 4개: 메인 페이지와 같은 구성 (Phase 1 작업 3) -->
+        <a href="index.html#about">About</a>
+        <a href="index.html#portfolio" class="active">Portfolio</a>
+        <a href="https://github.com/HamSeowon" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Title ===== -->
+    <section class="portfolio-hero">
+      <div class="container">
+        <p class="eyebrow reveal">In Progress</p>
+        <h1 class="section-title reveal">Customer Churn Prediction</h1>
+        <p class="section-sub reveal">Which customers are likely to leave, and what do they have in common? A classification project on the IBM Telco dataset.</p>
+        <div class="project-tags reveal" style="margin-bottom: 28px;">
+          <span>Python</span>
+          <span>pandas</span>
+          <span>scikit-learn</span>
+          <span>Jupyter</span>
+        </div>
+        <div class="hero-actions reveal">
+          <a href="https://github.com/HamSeowon/customer-churn-prediction" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>
+          <a href="index.html#portfolio" class="btn btn-secondary">&larr; Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KPI summary ===== -->
+    <section class="bare">
+      <div class="container">
+        <div class="kpi-row reveal">
+          <div class="kpi-card">
+            <p class="kpi-label">Status</p>
+            <p class="kpi-value">In Progress</p>
+            <p class="kpi-sub">Started August 2026</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Customers</p>
+            <p class="kpi-value">7,043</p>
+            <p class="kpi-sub">Telecom accounts</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Columns</p>
+            <p class="kpi-value">21</p>
+            <p class="kpi-sub">Services, contract, billing</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Churn Rate</p>
+            <p class="kpi-value">26.5%</p>
+            <p class="kpi-sub">About 1 in 4 customers</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="question">
+      <div class="container">
+        <p class="eyebrow reveal">The Question</p>
+        <h2 class="section-title reveal">Who Is Likely to Leave?</h2>
+        <p class="section-sub reveal">Keeping a customer usually costs less than finding a new one. The goal is to flag customers at risk early enough to act.</p>
+        <ul class="detail-list reveal">
+          <li>
+            <span class="detail-key">Dataset</span>
+            <span class="detail-value">IBM Telco Customer Churn</span>
+          </li>
+          <li>
+            <span class="detail-key">Target</span>
+            <span class="detail-value">Churn (yes or no)</span>
+          </li>
+          <li>
+            <span class="detail-key">Task</span>
+            <span class="detail-value">Binary classification</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="progress">
+      <div class="container">
+        <p class="eyebrow reveal">So Far</p>
+        <h2 class="section-title reveal">Progress</h2>
+        <div class="finding-list reveal">
+          <div class="finding-item">
+            <span class="finding-badge">1</span>
+            <p><strong>Explored the data.</strong> Checked missing values, data types, and the balance between customers who stayed and left.</p>
+          </div>
+          <div class="finding-item">
+            <span class="finding-badge">2</span>
+            <p><strong>Prepared the features.</strong> Fixed total charges, which were stored as text, and converted categories to numbers.</p>
+          </div>
+          <div class="finding-item">
+            <span class="finding-badge">3</span>
+            <p><strong>Trained first models.</strong> Fitted logistic regression and a random forest, holding out 20% of customers for testing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings">
+      <div class="container">
+        <p class="eyebrow reveal">Early Results</p>
+        <h2 class="section-title reveal">First Baseline</h2>
+        <p class="section-sub reveal">Results from the first random forest, before any tuning. These will change.</p>
+        <ul class="detail-list reveal">
+          <li>
+            <span class="detail-key">Precision</span>
+            <span class="detail-value">66% of customers flagged as leaving did leave</span>
+          </li>
+          <li>
+            <span class="detail-key">Recall</span>
+            <span class="detail-value">43% of customers who left were flagged</span>
+          </li>
+          <li>
+            <span class="detail-key">Top features</span>
+            <span class="detail-value">Total charges, tenure, monthly charges</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="next">
+      <div class="container">
+        <p class="eyebrow reveal">What&rsquo;s Next</p>
+        <h2 class="section-title reveal">Next Steps</h2>
+        <ul class="limitation-list reveal">
+          <li><strong style="color: var(--text);">Raise recall:</strong> the baseline still misses more than half of the customers who leave.</li>
+          <li><strong style="color: var(--text);">Compare models:</strong> evaluate logistic regression and the random forest side by side.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="container">
+        <p class="eyebrow reveal">Inputs</p>
+        <h2 class="section-title reveal">Data Source</h2>
+        <a href="https://github.com/IBM/telco-customer-churn-on-icp4d" target="_blank" rel="noopener" class="btn btn-secondary reveal">IBM Telco dataset</a>
+      </div>
+    </section>
+
+    <section id="tech-stack">
+      <div class="container">
+        <p class="eyebrow reveal">Built With</p>
+        <h2 class="section-title reveal">Tech Stack</h2>
+        <div class="project-tags reveal">
+          <span>Python</span>
+          <span>pandas</span>
+          <span>scikit-learn</span>
+          <span>seaborn</span>
+          <span>matplotlib</span>
+          <span>Jupyter</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- 푸터 링크: placeholder를 실제 연락처로 교체 (4.1-5) -->
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/HamSeowon" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.3 3.3 0 0 0-1-2.6c3 0 6-2 6-5.5 0-1.3-.5-2.4-1.3-3.3.1-.4.6-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.2 3.2 5.1 3.5 5.1 3.5c-.7 1.7-.2 2.8-.1 3.2A5.4 5.4 0 0 0 3.7 10c0 3.5 3 5.5 6 5.5-.4.3-.7.9-.9 1.7-.8.4-2.9 1-4.2-1.2"/></svg>
+        </a>
+        <a href="mailto:hamseowon040227@gmail.com" aria-label="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
+        </a>
+      </div>
+      <p class="footer-note">&copy; 2026 Seowon Ham. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

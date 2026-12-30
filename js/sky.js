@@ -66,7 +66,7 @@
       for (let e = el; e && e !== hero; e = e.offsetParent) { left += e.offsetLeft; top += e.offsetTop; }
       return { left, top, right: left + el.offsetWidth, bottom: top + el.offsetHeight };
     };
-    const spots = [['.hero-nav', 60, 46], ['.hero-title', 90, 70], ['.hero-tagline', 90, 60]].map(([sel, mx, my]) => {
+    const spots = [['.hero-nav', 60, 46], ['.hero-title', 90, 70], ['.hero-tagline', 90, 60], ['.scroll-cue span', 70, 40]].map(([sel, mx, my]) => {
       const el = document.querySelector(sel);
       let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
       (el.children.length ? [...el.children] : [el]).forEach((c) => {

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Price Prediction — Seowon Ham</title>
+  <meta name="description" content="My first data science project: predicting Canadian house prices from about 45,000 real estate listings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- 글꼴 (8.1): Inter 제거 → Archivo(제목), Space Mono(라벨·코드), Pretendard(본문) -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" />
+  <!-- style.css가 tokens.css의 팔레트 변수를 쓰므로 tokens.css를 먼저 불러옴 -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html#top" class="logo">Selene<span>Ham</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <!-- 내비 4개: 메인 페이지와 같은 구성 (Phase 1 작업 3) -->
+        <a href="index.html#about">About</a>
+        <a href="index.html#portfolio" class="active">Portfolio</a>
+        <a href="https://github.com/HamSeowon" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Title ===== -->
+    <section class="portfolio-hero">
+      <div class="container">
+        <p class="eyebrow reveal">Case Study</p>
+        <h1 class="section-title reveal">House Price Prediction</h1>
+        <p class="section-sub reveal">My first data science project: predicting Canadian house prices from location, size, and amenities, using about 45,000 real estate listings.</p>
+        <div class="project-tags reveal" style="margin-bottom: 28px;">
+          <span>Python</span>
+          <span>pandas</span>
+          <span>scikit-learn</span>
+          <span>Jupyter</span>
+        </div>
+        <div class="hero-actions reveal">
+          <a href="https://github.com/HamSeowon/Canada-Housing-Price-Predictions" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>
+          <a href="index.html#portfolio" class="btn btn-secondary">&larr; Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KPI summary ===== -->
+    <section class="bare">
+      <div class="container">
+        <div class="kpi-row reveal">
+          <div class="kpi-card">
+            <p class="kpi-label">Listings</p>
+            <p class="kpi-value">44,896</p>
+            <p class="kpi-sub">23 raw columns</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Final Model</p>
+            <p class="kpi-value">Random Forest</p>
+            <p class="kpi-sub">100 trees</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">R&sup2;</p>
+            <p class="kpi-value">0.863</p>
+            <p class="kpi-sub">5-fold cross-validation</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Average Error</p>
+            <p class="kpi-value">$166,646</p>
+            <p class="kpi-sub">Mean absolute error</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="container">
+        <p class="eyebrow reveal">Results</p>
+        <h2 class="section-title reveal">Model Comparison</h2>
+        <p class="section-sub reveal">Both models were tested on the same 8,890 held-out listings.</p>
+        <ul class="detail-list reveal">
+          <li>
+            <span class="detail-key">Linear Regression (baseline)</span>
+            <span class="detail-value">R&sup2; 0.214 &middot; error $365,295</span>
+          </li>
+          <li>
+            <span class="detail-key">Random Forest</span>
+            <span class="detail-value">R&sup2; 0.860 &middot; error $166,646</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="drivers">
+      <div class="container">
+        <p class="eyebrow reveal">What Matters</p>
+        <h2 class="section-title reveal">Top Price Drivers</h2>
+        <p class="section-sub reveal">Feature importance in the Random Forest. Size and location carry most of the weight.</p>
+        <ul class="detail-list reveal">
+          <li>
+            <span class="detail-key">Square footage</span>
+            <span class="detail-value">43.8%</span>
+          </li>
+          <li>
+            <span class="detail-key">Longitude</span>
+            <span class="detail-value">33.5%</span>
+          </li>
+          <li>
+            <span class="detail-key">Latitude</span>
+            <span class="detail-value">9.4%</span>
+          </li>
+          <li>
+            <span class="detail-key">Acreage</span>
+            <span class="detail-value">6.7%</span>
+          </li>
+          <li>
+            <span class="detail-key">Bathrooms</span>
+            <span class="detail-value">1.8%</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <div class="container">
+        <p class="eyebrow reveal">How It Works</p>
+        <h2 class="section-title reveal">Methodology</h2>
+        <div class="finding-list reveal">
+          <div class="finding-item">
+            <span class="finding-badge">1</span>
+            <p><strong>Clean.</strong> Dropped four columns that were more than 60% empty, plus heating (15% empty), and removed the top 1% of prices as outliers.</p>
+          </div>
+          <div class="finding-item">
+            <span class="finding-badge">2</span>
+            <p><strong>Encode.</strong> Replaced 3,149 city names with latitude, longitude, and province, then converted the remaining categories to numbers.</p>
+          </div>
+          <div class="finding-item">
+            <span class="finding-badge">3</span>
+            <p><strong>Model.</strong> Started with linear regression, then moved to a random forest when errors grew for expensive homes.</p>
+          </div>
+          <div class="finding-item">
+            <span class="finding-badge">4</span>
+            <p><strong>Validate.</strong> Checked the result with 5-fold cross-validation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons">
+      <div class="container">
+        <p class="eyebrow reveal">What I Learned</p>
+        <h2 class="section-title reveal">Lessons</h2>
+        <div class="finding-list reveal">
+          <div class="finding-item">
+            <span class="finding-badge">1</span>
+            <p><strong>Shuffle before cross-validating.</strong> My first run averaged an R&sup2; of only 0.688, with one fold at 0.43. The data was likely sorted by region; shuffling cut the spread between folds from 0.142 to 0.006.</p>
+          </div>
+          <div class="finding-item">
+            <span class="finding-badge">2</span>
+            <p><strong>Read the coefficients.</strong> The baseline added $1.1 million for a home being in Newfoundland and Labrador, which is not plausible. The cause was keeping every one-hot column, which made them perfectly collinear.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="limitations">
+      <div class="container">
+        <p class="eyebrow reveal">Caveats</p>
+        <h2 class="section-title reveal">Limitations</h2>
+        <ul class="limitation-list reveal">
+          <li><strong style="color: var(--text);">Not for luxury homes:</strong> listings above $6.5 million were removed, so the model does not cover them.</li>
+          <li><strong style="color: var(--text);">Asking prices:</strong> the data comes from real estate listings, not final sale prices.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="container">
+        <p class="eyebrow reveal">Inputs</p>
+        <h2 class="section-title reveal">Data Source</h2>
+        <a href="https://www.kaggle.com/datasets/yuliiabulana/canada-housing" target="_blank" rel="noopener" class="btn btn-secondary reveal">Canada Housing dataset on Kaggle</a>
+      </div>
+    </section>
+
+    <section id="tech-stack">
+      <div class="container">
+        <p class="eyebrow reveal">Built With</p>
+        <h2 class="section-title reveal">Tech Stack</h2>
+        <div class="project-tags reveal">
+          <span>Python</span>
+          <span>pandas</span>
+          <span>NumPy</span>
+          <span>scikit-learn</span>
+          <span>matplotlib</span>
+          <span>Jupyter</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- 푸터 링크: placeholder를 실제 연락처로 교체 (4.1-5) -->
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/seowon-ham/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/HamSeowon" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.3 3.3 0 0 0-1-2.6c3 0 6-2 6-5.5 0-1.3-.5-2.4-1.3-3.3.1-.4.6-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.2 3.2 5.1 3.5 5.1 3.5c-.7 1.7-.2 2.8-.1 3.2A5.4 5.4 0 0 0 3.7 10c0 3.5 3 5.5 6 5.5-.4.3-.7.9-.9 1.7-.8.4-2.9 1-4.2-1.2"/></svg>
+        </a>
+        <a href="mailto:hamseowon040227@gmail.com" aria-label="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
+        </a>
+      </div>
+      <p class="footer-note">&copy; 2026 Seowon Ham. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

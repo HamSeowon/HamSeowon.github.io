@@ -780,6 +780,33 @@ section.bare {
   margin-bottom: 0;
 }
 
+/* 사례 페이지의 차트 그림 */
+.case-figure {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.case-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-figure figcaption {
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* 폰: 차트 글씨가 읽히도록 그림만 옆으로 밀어서 봄 */
+@media (max-width: 767px) {
+  .case-figure { overflow-x: auto; }
+  .case-figure img { width: 640px; max-width: none; }
+  .case-figure figcaption { position: sticky; left: 0; }
+}
+
 /* ===== Tableau embed frame ===== */
 .tableau-frame {
   position: relative;
