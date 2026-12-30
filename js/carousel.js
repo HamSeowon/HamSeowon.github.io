@@ -17,8 +17,8 @@
     return el;
   };
 
-  const REEL = `<svg viewBox="-50 -50 100 100"><circle class="pack" r="48"/><circle class="hub" r="36"/>${
-    [0, 60, 120, 180, 240, 300].map((a) => `<rect class="tooth" x="-4" y="-36" width="8" height="11" transform="rotate(${a})"/>`).join('')}</svg>`;
+  const REEL = `<svg viewBox="-50 -50 100 100"><g class="wheel"><circle class="pack" r="48"/><circle class="hub" r="36"/>${
+    [0, 60, 120, 180, 240, 300].map((a) => `<rect class="tooth" x="-4" y="-36" width="8" height="11" transform="rotate(${a})"/>`).join('')}</g></svg>`;
 
   // ---------- 카세트 만들기 ----------
   const ring = deck.querySelector('.tape-ring');
@@ -69,7 +69,7 @@
     const p = projects[i];
     const live = p.status === 'live';
     caption.replaceChildren(
-      make('p', 'cap-meta', [`No.${two(i)}`, ...(live ? p.tools : ['Coming soon'])].join(' · ')),
+      make('p', 'cap-meta', [`No.${two(i)}`, ...(p.stage === 'wip' ? ['In progress'] : []), ...(live ? p.tools : ['Coming soon'])].join(' · ')),
       make('h3', 'cap-name', p.name || 'Untitled'),
     );
     if (p.line) caption.append(make('p', 'cap-line', p.line));
